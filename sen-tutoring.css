@@ -119,3 +119,28 @@
 .sen-offer .band-pick { display: block; width: fit-content; margin-top: 10px; color: #fff8ea; font-weight: 800; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
 .sen-offer .band-pick:focus-visible { outline: 2px solid #fff8ea; outline-offset: 3px; border-radius: 4px; }
 .sen-review-grid .sen-review--wide { grid-column: 1 / -1; }
+
+/* Owner, 30 Nov: phone bar with one-tap Call and WhatsApp (sen-callbar.js). */
+.sen-callbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, #0b1d26 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, .08), 0 -10px 30px rgba(0, 0, 0, .25);
+  transform: translateY(110%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.2, .9, .25, 1.1), visibility 0s .3s;
+}
+.sen-callbar[hidden] { display: none; }
+.sen-callbar.is-on { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .9, .25, 1.1), visibility 0s; }
+.sen-callbar a {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; border-radius: 14px;
+  font-weight: 800; font-size: 1.05rem; text-decoration: none;
+}
+.sen-callbar svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.sen-callbar-call { background: #fff8ea; color: #0b3f51; box-shadow: 0 3px 0 #c9bfa9; }
+.sen-callbar-wa { background: #25d366; color: #fff; box-shadow: 0 3px 0 #1a9e4b; }
+.sen-callbar a:focus-visible { outline: 3px solid #f3b27a; outline-offset: 3px; }
+body.has-sen-callbar .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .sen-callbar, .sen-callbar.is-on { transition: none; } }

@@ -2,7 +2,8 @@
 // on larger screens the block stays hidden and nothing here is started or fetched.
 (() => {
   const root = document.querySelector('[data-app-home]');
-  const phone = window.matchMedia('(max-width: 767px)');
+  // Owner, 29 Nov: touch tablets in portrait (iPads) get this layout too.
+  const phone = window.matchMedia('(max-width: 767px), (max-width: 1100px) and (hover: none) and (pointer: coarse)');
   if (!root || !phone.matches) return;
   const $ = (s, r = root) => r.querySelector(s);
   const $$ = (s, r = root) => [...r.querySelectorAll(s)];
@@ -204,7 +205,44 @@
     line.textContent = text('line').textContent;
     if (text('line').lang) line.lang = text('line').lang; else line.removeAttribute('lang');
     showSheet(teamSheet);
+    fillTeamMore(text('name').textContent.trim());
   });
+  // Owner, 29 Nov: the sheet was too short. Add the tutor's background, where they teach and a
+  // link to their full profile, read from this language's team page so the words match it.
+  let teamPage;
+  const loadTeam = () => teamPage ??= fetch(new URL('team', location.href), { credentials: 'same-origin' })
+    .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+    .then(html => new DOMParser().parseFromString(html, 'text/html'))
+    .catch(() => { teamPage = undefined; return null; });
+  let more = $('[data-ah-ts-more]', teamSheet);
+  if (!more) {
+    more = document.createElement('div');
+    more.className = 'ah-ts-more'; more.dataset.ahTsMore = ''; more.hidden = true;
+    $('[data-ah-ts-line]', teamSheet).after(more);
+  }
+  let shownName = '';
+  $('[data-ah-team]').addEventListener('pointerdown', loadTeam, { once: true, passive: true });
+  const fillTeamMore = name => {
+    shownName = name; more.hidden = true; more.replaceChildren();
+    loadTeam().then(doc => {
+      if (!doc || shownName !== name || teamSheet.hidden) return;
+      const card = [...doc.querySelectorAll('[data-team-card]')].find(c => c.querySelector('h2')?.textContent.trim() === name);
+      if (!card) return;
+      const paras = [...card.querySelectorAll(':scope > p')].filter(p => !p.matches('.team-biography-role, .profile-availability'));
+      // The first paragraph is the tutor's own quote; the sheet already shows a line of it.
+      paras.slice(paras.length > 1 ? 1 : 0).forEach(p => {
+        const bio = document.createElement('p'); bio.className = 'ah-ts-bio'; bio.textContent = p.textContent.trim(); more.append(bio);
+      });
+      const where = card.querySelector('.profile-availability');
+      if (where) { const chips = document.importNode(where, true); chips.className = 'ah-ts-chips'; more.append(chips); }
+      const teamLink = $('.ah-more a');
+      const link = document.createElement('a');
+      link.className = 'ah-ts-link'; link.href = `team#${card.id}`;
+      link.innerHTML = teamLink ? teamLink.innerHTML : 'More about the team <span aria-hidden="true">→</span>';
+      more.append(link);
+      more.hidden = false;
+    });
+  };
 
   /* ---------- Booking sheet: the contact page's enquiry form and handler (contact.js) ---------- */
   const bookSheet = $('[data-ah-book-sheet]');

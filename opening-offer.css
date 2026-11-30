@@ -26,7 +26,8 @@ body[data-page-frame] .framework-intro .opening-offer .offer-line { display: blo
 
 /* Calm phone homepage (2 Nov, spec: outputs/mobile-benchmark-20261101 §4–5).
    Desktop never shows the phone-only blocks; every other rule is phone-only. */
-@media (min-width: 768px) {
+/* Owner, 29 Nov: touch tablets in portrait (iPads) use the phone homepage too (app-home.css). */
+@media (min-width: 1101px), (min-width: 768px) and (hover: hover), (min-width: 768px) and (pointer: fine) {
   .home-phone-only { display: none !important; }
 }
 @media (max-width: 767px) {

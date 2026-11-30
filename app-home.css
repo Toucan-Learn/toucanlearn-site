@@ -342,3 +342,21 @@ html body.homepage footer.site-footer .footer-slogan { display: none; }
 .ah-reviews .ah-review-line { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0; }
 .ah-reviews .ah-review-line q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; margin: 0; }
 .ah-reviews .ah-review-line a { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ah-line); font-weight: 700; text-decoration: none; }
+
+/* Owner, 29 Nov: fuller tutor sheet (background, where they teach, link to the full profile). */
+.app-home #ah-team-sheet { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+.ah-ts-more { display: grid; gap: 12px; }
+.ah-ts-bio { --ah-fs: 16px; line-height: 1.5 !important; color: var(--ah-ink); }
+.ah-ts-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ah-ts-chips .avail-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--ah-card); border: 1px solid var(--ah-line); color: var(--ah-ink); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.ah-ts-chips svg { width: 16px; height: 16px; flex: none; }
+.app-home .ah-ts-link { justify-self: start; color: var(--ah-orange-text); font-weight: 700; font-size: 16px; text-underline-offset: 3px; }
+
+/* Owner, 29 Nov: touch tablets in portrait (iPads) use this layout too, as a centred column
+   instead of the squeezed desktop page. This file only loads there and on phones. */
+@media (min-width: 768px) {
+  .app-home > :not(.ah-sky):not(.ah-scrim):not(.ah-bar):not(.ah-sheet) { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .app-home .ah-sheet { left: 50%; right: auto; width: min(640px, 100%); margin-left: calc(min(640px, 100%) / -2); }
+  .app-home .ah-sheet.is-on { transform: translateY(var(--ah-drag, 0px)); }
+  .ah-bar { left: 50%; right: auto; width: min(680px, 100%); margin-left: calc(min(680px, 100%) / -2); border-radius: 20px 20px 0 0; }
+}

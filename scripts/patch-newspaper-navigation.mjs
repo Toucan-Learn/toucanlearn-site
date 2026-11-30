@@ -9,10 +9,12 @@ const url = new URL(script, root);
 const source = await readFile(url, 'utf8');
 const marker = '/* Clean newspaper navigation. */';
 if (!source.includes(marker)) {
-  const route = /function te\(\)\{let\[e,t\]=\(0,d\.useState\)\(location\.hash\);[\s\S]*?return\(0,p\.jsx\)\(C,\{articleId:n\}\)\}/;
+  // Minified names change between builds (te/C, ne/te...), so capture them.
+  const route = /function ([\w$]+)\(\)\{let\[e,t\]=\(0,d\.useState\)\(location\.hash\);[\s\S]*?return\(0,p\.jsx\)\(([\w$]+),\{articleId:n\}\)\}/;
+  const [, fn, view] = source.match(route) || [];
   assert(route.test(source), 'Newspaper route changed; review the refreshed build before patching.');
   const replacement = `${marker}
-function te() {
+function ${fn}() {
   const [route, setRoute] = (0,d.useState)(location.hash);
   (0,d.useEffect)(() => {
     const navigate = hash => {
@@ -43,7 +45,7 @@ function te() {
   }, []);
   let articleId = null;
   try { articleId = route.startsWith('#football/') ? decodeURIComponent(route.slice(10)) : null; } catch {}
-  return (0,p.jsx)(C, { articleId });
+  return (0,p.jsx)(${view}, { articleId });
 }`;
   await writeFile(url, source.replace(route, () => replacement));
 }

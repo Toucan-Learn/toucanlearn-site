@@ -136,8 +136,10 @@ for (const wide of [true, false]) {
   const source = await readFile(new URL('projects/football-journalism/' + script, root), 'utf8');
   const route = source.slice(source.indexOf('/* Clean newspaper navigation. */'), source.indexOf('(0,f.createRoot)'));
   assert(route.startsWith('/* Clean newspaper navigation. */'), 'The active build has the clean route component');
+  // Minified names change between builds; read them from the route.
+  const fn = route.match(/function ([\w$]+)\(\)/)[1], view = route.match(/\(0,p\.jsx\)\(([\w$]+),/)[1];
   const page = fixture('https://example.test/projects/football-journalism/index.html#football/first');
-  page.runCode(`var selectedRoute, effect; var d = { useState: value => [value, next => { selectedRoute = next; }], useEffect: fn => { effect = fn; } }; var p = { jsx: (_, props) => props }; var C; ${route}; te(); effect();`);
+  page.runCode(`var selectedRoute, effect; var d = { useState: value => [value, next => { selectedRoute = next; }], useEffect: fn => { effect = fn; } }; var p = { jsx: (_, props) => props }; var ${view}; ${route}; ${fn}(); effect();`);
   assert.equal(page.runCode('selectedRoute'), '#football/first');
   assert.equal(page.location.pathname, '/projects/football-journalism/'); clean(page);
   const link = page.node('a', { href: '#football/second' }); page.document.body.append(link);

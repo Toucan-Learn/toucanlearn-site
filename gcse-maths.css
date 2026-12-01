@@ -1,7 +1,7 @@
 /* GCSE Maths ad landing page (owner, 1 Dec). Builds on sen-tutoring.css. */
 .maths-page .maths-price { margin: 14px 0 0; font-size: 1.05rem; }
 .maths-page .maths-tutor { padding: 24px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: start; }
-.maths-page .maths-tutor-photo { width: 150px; height: 190px; object-fit: cover; object-position: 50% 68%; border-radius: 18px; }
+.maths-page .maths-tutor-photo { width: 150px; height: 190px; object-fit: cover; object-position: 50% 40%; border-radius: 18px; }
 .maths-page .maths-tutor h2 { margin-top: 0; }
 .maths-page .maths-tutor p { margin: 0 0 10px; }
 .maths-page .maths-tutor a { font-weight: 700; }

@@ -202,7 +202,7 @@ html body.homepage #main .app-home :is(p, li) { font-size: var(--ah-fs, inherit)
 .ah-avatars b { font: 700 14px/1.15 var(--ah-sans); text-align: center; }
 /* Face framing per photo, from the approved mock. */
 .ah-av--joshua, .ah-ts-photo.ah-av--joshua { --ah-pos: 50% 50%; --ah-zoom: 1; } /* owner, 1 Dec: own face crop (joshua-avatar-400), not hair */
-.ah-av--aaron, .ah-ts-photo.ah-av--aaron { --ah-pos: 50% 60%; --ah-zoom: 1.5; }
+.ah-av--aaron, .ah-ts-photo.ah-av--aaron { --ah-pos: 50% 50%; --ah-zoom: 1; } /* owner, 1 Dec: own face crop (aaron-avatar-400) */
 .ah-av--connor, .ah-ts-photo.ah-av--connor { --ah-pos: 40% 34%; --ah-zoom: 1.7; }
 .ah-av--sara, .ah-ts-photo.ah-av--sara { --ah-pos: 50% 38%; --ah-zoom: 1.15; }
 .ah-av--joan, .ah-ts-photo.ah-av--joan { --ah-pos: 52% 35%; --ah-zoom: 2.2; }

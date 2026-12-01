@@ -14,7 +14,7 @@ const block = home.match(/<!-- app-home:start -->([\s\S]*?)<!-- app-home:end -->
 const previous = execFileSync('git', ['show', '7c0e6a3:index.html'], { cwd: root, encoding: 'utf8' });
 assert.equal(withoutAppHome(home), previous, 'Only the isolated phone additions changed in index.html');
 assert.match(block, /^\s*<!--[^\n]*-->\s*<div class="app-home home-phone-only" data-app-home>/, 'Desktop hides the whole block (opening-offer.css: .home-phone-only)');
-assert.match(home, /<link rel="stylesheet" media="\(max-width: 767px\), \(max-width: 1100px\) and \(hover: none\) and \(pointer: coarse\)" href="app-home\.css\?v=20261130-tablet-1" \/>/);
+assert.match(home, /<link rel="stylesheet" media="\(max-width: 767px\), \(max-width: 1100px\) and \(hover: none\) and \(pointer: coarse\)" href="app-home\.css\?v=20261201-josh-1" \/>/);
 assert.match(script, /if \(!root \|\| !phone\.matches\) return;/, 'Script does nothing above phone width');
 assert.match(css, /^\.homepage \{/m);
 assert.doesNotMatch(css, /@import/);
@@ -70,7 +70,7 @@ assert.match(css, /@keyframes ah-bob \{ 50% \{ transform: translateY\(-6px\) rot
 for (const lang of ['es', 'fr', 'it', 'vi']) {
   const copy = await read(`${lang}/index.html`);
   assert.match(copy, /data-app-home/);
-  assert.match(copy, /href="\/app-home\.css\?v=20261130-tablet-1"/);
+  assert.match(copy, /href="\/app-home\.css\?v=20261201-josh-1"/);
   assert.match(copy, /<h3>Drink design<\/h3>/);
   assert.doesNotMatch(copy.match(/<!-- app-home:start -->[\s\S]*?<!-- app-home:end -->/)[0], /<h2 id="ah-report-title">See a weekly report\.<\/h2>/);
 }

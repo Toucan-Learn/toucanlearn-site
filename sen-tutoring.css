@@ -144,3 +144,11 @@
 .sen-callbar a:focus-visible { outline: 3px solid #f3b27a; outline-offset: 3px; }
 body.has-sen-callbar .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .sen-callbar, .sen-callbar.is-on { transition: none; } }
+
+/* Owner, 2 Dec: a toucan beside the heading so the opening isn't empty. */
+.sen-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: center; }
+.sen-hero-art { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; }
+@media (max-width: 767px) {
+  .sen-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sen-hero-art { order: -1; max-width: 240px; justify-self: start; }
+}

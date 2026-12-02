@@ -17,8 +17,8 @@
 .maths-report-meta { margin: 0; font-size: .9rem; opacity: .85; display: flex; gap: 10px; align-items: center; }
 .maths-badge { padding: 3px 10px; border-radius: 6px; background: #e47a2e; color: #1a0d04; font-weight: 800; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .maths-report-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: r; }
-.maths-report-list li { counter-increment: r; padding: 18px; border: 1px solid var(--line); border-radius: 18px; }
-.maths-report-list h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; gap: 10px; align-items: center; }
+.maths-report-list li { counter-increment: r; padding: 18px 16px; border: 1px solid var(--line); border-radius: 18px; }
+.maths-report-list h3 { margin: 0 0 8px; font-size: 1rem; display: flex; gap: 8px; align-items: center; white-space: nowrap; } /* owner, 3 Dec: each heading on one line */
 .maths-report-list h3::before { content: counter(r); display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #0b3f51; color: #fff8ea; font-size: .85rem; }
 .maths-report-list li:nth-child(2) h3::before { background: #e47a2e; color: #1a0d04; }
 .maths-report-list li:nth-child(3) h3::before { background: #6f987b; }

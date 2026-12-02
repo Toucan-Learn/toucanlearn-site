@@ -147,8 +147,8 @@ body.has-sen-callbar .site-footer { padding-bottom: calc(88px + env(safe-area-in
 
 /* Owner, 2 Dec: a toucan beside the heading so the opening isn't empty. */
 .sen-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: center; }
-.sen-hero-art { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; }
+.sen-hero-art { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; border-radius: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); } /* owner, 2 Dec: picture on its own cream card */
 @media (max-width: 767px) {
   .sen-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .sen-hero-art { order: -1; max-width: 240px; justify-self: start; }
+  .sen-hero-art { order: -1; max-width: 100%; justify-self: stretch; border-radius: 22px; margin-bottom: 12px; }
 }

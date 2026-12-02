@@ -12,7 +12,6 @@
 
 /* Owner, 2 Dec: v2 — art beside the heading, price cards, teaching grid and an example report. */
 .sen-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: center; }
-.sen-hero-art { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; }
 .maths-page .band-tag { display: block; width: fit-content; margin-bottom: 6px; padding: 2px 10px; border-radius: 99px; background: #fff8ea; color: #0b3f51; font-size: .78rem; font-weight: 800; }
 .maths-report { display: grid; gap: 14px; }
 .maths-report h2 { margin: 0; }
@@ -27,7 +26,6 @@
 .maths-report-list p { margin: 0; line-height: 1.5; }
 @media (max-width: 767px) {
   .sen-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .sen-hero-art { order: -1; max-width: 240px; justify-self: start; }
   .maths-report-list { grid-template-columns: minmax(0, 1fr); }
 }
 .maths-page .maths-report { padding: 24px; }

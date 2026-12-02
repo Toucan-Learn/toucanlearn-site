@@ -48,3 +48,39 @@
   .maths-page .maths-report { transform: none; padding: 22px 20px; }
   .maths-page .maths-report-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Owner, 3 Dec: the maths team (Aaron, Connor, Sam, Joan) on paper cards like the report. */
+.maths-page .maths-team { padding: 24px; display: grid; gap: 14px; }
+.maths-page .maths-team h2, .maths-page .maths-team-intro, .maths-page .maths-team-more { margin: 0; }
+.maths-page .maths-team-more a { font-weight: 700; }
+.maths-team-grid { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.maths-team-card { --mt-ring: #0b3f51; --mt-ink: #0b3f51; --mt-on: #fff8ea; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px 16px 14px; background: #f6f0e6; color: #10242d; border-radius: 18px; box-shadow: 0 16px 36px rgba(0, 0, 0, .35); }
+.maths-team-card:nth-child(2) { --mt-ring: #e47a2e; --mt-ink: #9c4a12; --mt-on: #1a0d04; }
+.maths-team-card:nth-child(3) { --mt-ring: #6f987b; --mt-ink: #3d6a4b; }
+.maths-team-card:nth-child(4) { --mt-ring: #6b2a5e; --mt-ink: #6b2a5e; }
+.maths-team-photo { flex: none; display: block; width: 112px; height: 112px; margin-bottom: 6px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--mt-ring); }
+.maths-team-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--mt-pos, 50% 30%); transform: scale(var(--mt-zoom, 1)); transform-origin: var(--mt-pos, 50% 30%); }
+.mt-aaron { --mt-pos: 50% 50%; --mt-zoom: 1; }
+.mt-connor { --mt-pos: 40% 34%; --mt-zoom: 1.7; }
+.mt-sam { --mt-pos: 52% 32%; --mt-zoom: 1.6; }
+.mt-joan { --mt-pos: 52% 35%; --mt-zoom: 2.2; }
+.maths-team-card h3 { margin: 0; font-size: 1.25rem; color: #10242d; }
+.maths-team-card h3 a { color: inherit; text-decoration: none; }
+.maths-team-card p { margin: 0; }
+.maths-team-role { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mt-ink); }
+.maths-team-subjects { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.maths-team-subjects li { padding: 3px 10px; border: 1px solid rgba(16, 36, 45, .22); border-radius: 99px; font-size: .8rem; font-weight: 700; color: #10242d; }
+.maths-team-subjects li.is-maths { background: var(--mt-ring); border-color: var(--mt-ring); color: var(--mt-on); }
+.maths-team-quote { margin-top: 2px !important; font-size: .9rem; font-style: italic; line-height: 1.45; color: #4b5f66; }
+.maths-team-where { width: 100%; margin-top: auto !important; padding-top: 10px; border-top: 1px solid rgba(16, 36, 45, .14); font-size: .8rem; font-weight: 700; color: #10242d; }
+@media (max-width: 900px) { .maths-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .maths-team-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .maths-team-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 8px; align-items: center; text-align: left; padding: 16px; }
+  .maths-team-photo { grid-row: 1 / span 2; width: 72px; height: 72px; margin: 4px 0 0 4px; }
+  .maths-team-card h3 { align-self: end; }
+  .maths-team-role { align-self: start; font-size: .7rem; }
+  .maths-team-card > .maths-team-subjects, .maths-team-card > .maths-team-quote, .maths-team-card > .maths-team-where { grid-column: 1 / -1; }
+  .maths-team-subjects { justify-content: flex-start; margin-top: 4px; }
+  .maths-team-where { margin-top: 2px !important; }
+}

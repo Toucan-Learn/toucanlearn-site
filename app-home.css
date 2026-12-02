@@ -166,14 +166,16 @@ html body.homepage #main .app-home :is(p, li) { font-size: var(--ah-fs, inherit)
 .ah-rhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ah-badge { font: 900 12px/1 var(--ah-sans); letter-spacing: .14em; padding: 7px 10px; border-radius: 8px; background: var(--ah-orange); color: var(--ah-on-orange); }
 .ah-rmeta { font-size: 14px; color: var(--ah-muted); }
-.app-home .ah-rcard h3 { font-size: 26px; line-height: 1.12; display: flex; align-items: center; gap: 12px; }
+.app-home .ah-rcard h3 { font-size: min(22px, 5.4vw); line-height: 1.12; display: flex; align-items: center; gap: 12px; white-space: nowrap; } /* owner, 3 Dec: one line each */
 .ah-ricon { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; font: 900 18px/1 var(--ah-sans); background: var(--ah-teal); color: #f6f0e6; letter-spacing: 0; }
 .ah-rcard--2 .ah-ricon { background: var(--ah-orange); color: var(--ah-on-orange); }
 .ah-rcard--3 .ah-ricon { background: var(--ah-green); }
+.ah-rcard--4 .ah-ricon { background: #6b2a5e; } /* owner, 3 Dec: fourth report heading */
 .ah-rcard > p:last-child { --ah-fs: 20px; line-height: 1.45 !important; }
 .ah-rcard[data-pos="1"] { transform: translateY(14px) scale(.95); }
 .ah-rcard[data-pos="2"] { transform: translateY(28px) scale(.9); }
-.ah-rcard[data-pos="1"], .ah-rcard[data-pos="2"] { pointer-events: none; }
+.ah-rcard[data-pos="3"] { transform: translateY(28px) scale(.9); opacity: 0; }
+.ah-rcard[data-pos="1"], .ah-rcard[data-pos="2"], .ah-rcard[data-pos="3"] { pointer-events: none; }
 .ah-rcard[data-pos="1"] > *, .ah-rcard[data-pos="2"] > * { opacity: 0; }
 .ah-rcard.is-flying { transition: transform .35s ease-in, opacity .35s; opacity: 0; }
 .ah-deck-foot { display: flex; justify-content: space-between; align-items: center; padding: 32px var(--ah-edge) 0; }

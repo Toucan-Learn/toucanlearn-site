@@ -221,7 +221,7 @@ export function clone(english, page, lang, words) {
     }
     if (!('hreflang' in token.attrs)) {
       for (const name of urlAttributes) if (name in token.attrs) tag = setAttr(tag, name, localURL(token.attrs[name], page, lang));
-      if ('srcset' in token.attrs) tag = setAttr(tag, 'srcset', token.attrs.srcset.split(',').map(item => item.trim().replace(/^\S+/, url => localURL(url, page, lang))).join(', '));
+      if ('srcset' in token.attrs) tag = setAttr(tag, 'srcset', (token.attrs.srcset.startsWith('data:') ? [token.attrs.srcset] : token.attrs.srcset.split(',')).map(item => item.trim().replace(/^\S+/, url => localURL(url, page, lang))).join(', '));
       if (token.name === 'meta' && /^(og:url|og:image|twitter:image)$/.test(token.attrs.property || token.attrs.name || '')) tag = setAttr(tag, 'content', localURL(token.attrs.content, page, lang));
     }
     out += tag;

@@ -1,9 +1,11 @@
-// Apply only an explicit choice before styles paint; otherwise CSS follows the device.
+// Follow the device's light/dark setting. The sun/moon button only lasts for this visit
+// (sessionStorage), so the next visit follows the device again.
 (() => {
   const root = document.documentElement;
   const t = text => window.toucanText?.[text] ?? text;
+  try { localStorage.removeItem('toucan-theme'); } catch (_) { /* Clear the old forever-choice. */ }
   try {
-    const saved = localStorage.getItem('toucan-theme');
+    const saved = sessionStorage.getItem('toucan-theme');
     if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
   } catch (_) { /* The device preference and toggle work without storage. */ }
 
@@ -25,7 +27,7 @@
     toggles.forEach(toggle => toggle.addEventListener('click', () => {
       const theme = isDark() ? 'light' : 'dark';
       root.dataset.theme = theme;
-      try { localStorage.setItem('toucan-theme', theme); } catch (_) { /* Keep the choice for this page. */ }
+      try { sessionStorage.setItem('toucan-theme', theme); } catch (_) { /* Keep the choice for this page. */ }
       update();
     }));
     device.addEventListener('change', update);

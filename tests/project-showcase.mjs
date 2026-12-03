@@ -35,7 +35,7 @@ async function open(view, theme, reduced = true, options = {}) {
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme === 'light' ? 'light' : 'dark' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }]);
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('toucan-launch-offer-last-shown', String(Date.now())); } catch {} }); // offer pop-up already seen
   await page.evaluateOnNewDocument(({ theme, random, fast }) => {
-    localStorage.removeItem('toucan-theme');
+    sessionStorage.removeItem('toucan-theme');
     if (random !== undefined) Math.random = () => random;
     if (fast) {
       // Test-only acceleration. Production keeps 8,000 ms; source tests check it exactly.

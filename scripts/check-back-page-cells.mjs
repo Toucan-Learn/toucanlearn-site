@@ -242,8 +242,8 @@ async function browserChecks() {
     await page.setViewport({ ...view, deviceScaleFactor: 1 });
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme === 'light' ? 'light' : 'dark' }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.evaluateOnNewDocument(theme => {
-      localStorage.removeItem('toucan-theme');
-      if (theme !== 'system-dark') localStorage.setItem('toucan-theme', theme);
+      sessionStorage.removeItem('toucan-theme');
+      if (theme !== 'system-dark') sessionStorage.setItem('toucan-theme', theme);
       localStorage.setItem('toucan-launch-offer-last-shown', String(Date.now()));
     }, theme);
     page.on('pageerror', error => { if (!baseline) report.failures.push(`${page.url()}: ${error.message}`); });

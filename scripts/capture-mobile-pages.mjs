@@ -120,7 +120,7 @@ try {
     await page.setViewport({ ...view, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.evaluateOnNewDocument(() => {
-      localStorage.setItem('toucan-theme', 'light');
+      sessionStorage.setItem('toucan-theme', 'light');
       localStorage.setItem('toucan-launch-offer-last-shown', String(Date.now()));
     });
     page.on('pageerror', error => report.errors.push({ page: name, width: view.width, message: error.message }));

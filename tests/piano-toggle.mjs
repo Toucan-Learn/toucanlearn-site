@@ -28,8 +28,8 @@ try {
       await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme === 'light' ? 'light' : 'dark' }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.evaluateOnNewDocument(() => { try { localStorage.setItem('toucan-launch-offer-last-shown', String(Date.now())); } catch {} }); // offer pop-up already seen
       await page.evaluateOnNewDocument(theme => {
-        localStorage.removeItem('toucan-theme');
-        if (theme !== 'system-dark') localStorage.setItem('toucan-theme', theme);
+        sessionStorage.removeItem('toucan-theme');
+        if (theme !== 'system-dark') sessionStorage.setItem('toucan-theme', theme);
       }, theme);
       page.on('pageerror', error => report.errors.push(`${label}: ${error.message}`));
       await page.goto(`${base}/${route}?project=piano&song=runaway&sky=pixel${route === 'children.html' ? '#learner-projects' : ''}`, { waitUntil: 'networkidle0' });

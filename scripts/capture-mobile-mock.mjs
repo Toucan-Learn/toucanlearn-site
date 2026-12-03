@@ -21,7 +21,7 @@ async function pageFor(width, height, theme) {
   await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: width <= 700, hasTouch: width <= 700 });
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.evaluateOnNewDocument(theme => {
-    localStorage.setItem('toucan-theme', theme);
+    sessionStorage.setItem('toucan-theme', theme);
     localStorage.setItem('toucan-launch-offer-last-shown', String(Date.now()));
     Math.random = () => .25;
   }, theme);

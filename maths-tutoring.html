@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="/language-switch.css?v=20261101-flags-4" />
   <script src="/language-switch.js?v=20261101-flags-4" defer></script>
   <link rel="stylesheet" href="sen-tutoring.css?v=20261202-hero-3" />
-  <link rel="stylesheet" href="gcse-maths.css?v=20261203-team-2" />
+  <link rel="stylesheet" href="gcse-maths.css?v=20261203-bottom-1" />
   <link rel="stylesheet" href="/measurement.css?v=20261121-1" />
   <script src="/measurement.js?v=20261125-nopopup-1" defer></script>
 </head>
@@ -255,53 +255,56 @@
         </ol>
         <p class="maths-report-sign">Written by your tutor · Read by Joshua, founder</p>
       </section>
-      <section class="sen-form-section" id="free-session" aria-labelledby="form-heading" tabindex="-1">
-        <h2 id="form-heading">Request my free session and report</h2>
-        <form class="enquiry-form" id="enquiry-form" data-enquiry-mode="short" data-form-endpoint="https://script.google.com/macros/s/AKfycbyqWslTjfXnR-LNPHu5k8K5MxTx4O3VQdjAF-_UD_nHTOjZa4bXcuo9ukpyqe97zW3z/exec" method="POST">
-          <p class="form-message" id="form-message" role="alert" aria-live="assertive" aria-atomic="true" tabindex="-1"></p>
-          <fieldset class="enquiry-fields" id="enquiry-fields" disabled>
-            <legend class="visually-hidden">Tutoring enquiry details</legend>
-            <input type="hidden" name="loaded_at" id="loaded-at" value="" />
-            <input type="hidden" name="Campaign source" id="campaign-source" value="gcse-maths-landing" />
-            <input type="hidden" name="Traffic source" id="traffic-source" value="" />
-            <input type="hidden" name="Traffic medium" id="traffic-medium" value="" />
-            <input type="hidden" name="Campaign name" id="campaign-name" value="" />
-            <input type="hidden" name="Learner" value="child" />
-            <input type="hidden" name="Subject" value="Maths" />
-            <div class="honeypot" aria-hidden="true">
-              <label for="company-website">Leave this field empty</label>
-              <input id="company-website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="fields-two">
-              <div class="field">
-                <label for="contact-name">Your name</label>
-                <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
-                <span class="field-error" id="contact-name-error"></span>
+      <section class="sen-form-section maths-form-paper" id="free-session" aria-labelledby="form-heading" tabindex="-1">
+        <div class="maths-form-main">
+          <h2 id="form-heading">Request my free session and report</h2>
+          <form class="enquiry-form" id="enquiry-form" data-enquiry-mode="short" data-form-endpoint="https://script.google.com/macros/s/AKfycbyqWslTjfXnR-LNPHu5k8K5MxTx4O3VQdjAF-_UD_nHTOjZa4bXcuo9ukpyqe97zW3z/exec" method="POST">
+            <p class="form-message" id="form-message" role="alert" aria-live="assertive" aria-atomic="true" tabindex="-1"></p>
+            <fieldset class="enquiry-fields" id="enquiry-fields" disabled>
+              <legend class="visually-hidden">Tutoring enquiry details</legend>
+              <input type="hidden" name="loaded_at" id="loaded-at" value="" />
+              <input type="hidden" name="Campaign source" id="campaign-source" value="gcse-maths-landing" />
+              <input type="hidden" name="Traffic source" id="traffic-source" value="" />
+              <input type="hidden" name="Traffic medium" id="traffic-medium" value="" />
+              <input type="hidden" name="Campaign name" id="campaign-name" value="" />
+              <input type="hidden" name="Learner" value="child" />
+              <input type="hidden" name="Subject" value="Maths" />
+              <div class="honeypot" aria-hidden="true">
+                <label for="company-website">Leave this field empty</label>
+                <input id="company-website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="fields-two">
+                <div class="field">
+                  <label for="contact-name">Your name</label>
+                  <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
+                  <span class="field-error" id="contact-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="reply-contact">Email or phone</label>
+                  <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" aria-describedby="reply-contact-error" required />
+                  <span class="field-error" id="reply-contact-error"></span>
+                </div>
               </div>
               <div class="field">
-                <label for="reply-contact">Email or phone</label>
-                <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" aria-describedby="reply-contact-error" required />
-                <span class="field-error" id="reply-contact-error"></span>
+                <label for="support-needed">What would you like help with?</label>
+                <input id="support-needed" name="Support requested" type="text" maxlength="200" required aria-describedby="support-needed-privacy support-needed-error" />
+                <small id="support-needed-privacy">Tell us the year group, the exam board if you know it, and what feels hardest.</small>
+                <span class="field-error" id="support-needed-error"></span>
               </div>
-            </div>
-            <div class="field">
-              <label for="support-needed">What would you like help with?</label>
-              <input id="support-needed" name="Support requested" type="text" maxlength="200" required aria-describedby="support-needed-privacy support-needed-error" />
-              <small id="support-needed-privacy">Tell us the year group, the exam board if you know it, and what feels hardest.</small>
-              <span class="field-error" id="support-needed-error"></span>
-            </div>
-            <button class="button form-submit form-submit--trial" id="submit-button" type="submit">Send my enquiry <span aria-hidden="true">→</span></button>
-            <p class="form-use-note">We'll only use these details to reply to you. Read our <a href="privacy">privacy notice</a>.</p>
-          </fieldset>
-        </form>
-        <noscript><p>Please <a href="mailto:hello@toucanlearn.co.uk">email hello@toucanlearn.co.uk</a> or <a href="tel:+447309639095">call 07309 639095</a> to enquire without JavaScript.</p></noscript>
-      </section>
-      <section class="sen-talk" aria-labelledby="talk-heading">
-        <h2 id="talk-heading">Prefer to talk?</h2>
-        <div class="contact-next-actions">
-          <a class="button" href="tel:+447309639095">Call 07309 639095</a>
-          <a class="button secondary" href="https://wa.me/447307045816" target="_blank" rel="noopener">WhatsApp 07307 045816<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>
+              <button class="button form-submit form-submit--trial" id="submit-button" type="submit">Send my enquiry <span aria-hidden="true">→</span></button>
+              <p class="form-use-note">We'll only use these details to reply to you. Read our <a href="privacy">privacy notice</a>.</p>
+            </fieldset>
+          </form>
+          <noscript><p>Please <a href="mailto:hello@toucanlearn.co.uk">email hello@toucanlearn.co.uk</a> or <a href="tel:+447309639095">call 07309 639095</a> to enquire without JavaScript.</p></noscript>
         </div>
+        <aside class="maths-form-side" aria-labelledby="talk-heading">
+          <img class="maths-form-art" src="assets/art/cutout/value-hello.webp?v=20261203-pencil" alt="" width="695" height="462" loading="lazy" decoding="async" />
+          <h2 id="talk-heading">Prefer to talk?</h2>
+          <div class="contact-next-actions">
+            <a class="button" href="tel:+447309639095">Call 07309 639095</a>
+            <a class="button secondary" href="https://wa.me/447307045816" target="_blank" rel="noopener">WhatsApp 07307 045816<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>
+          </div>
+        </aside>
       </section>
     </div>
   </main>

@@ -84,3 +84,23 @@
   .maths-team-subjects { justify-content: flex-start; margin-top: 4px; }
   .maths-team-where { margin-top: 2px !important; }
 }
+
+/* Owner, 3 Dec: bottom of the page in one card (form + "Prefer to talk?" with the toucan on a small tile). */
+.maths-page .sen-form-section.maths-form-paper { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px 40px; align-items: start; background: var(--enquiry-surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 18px 44px rgba(0, 0, 0, .3); padding: 34px 38px; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .maths-page .sen-form-section.maths-form-paper { box-shadow: 0 10px 28px rgba(11, 63, 81, .10); } }
+html[data-theme="light"] .maths-page .sen-form-section.maths-form-paper { box-shadow: 0 10px 28px rgba(11, 63, 81, .10); }
+.maths-page .maths-form-paper h2 { margin-top: 0; }
+.maths-page .maths-form-paper .enquiry-form { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.maths-page .maths-form-side { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.maths-page .maths-form-art { width: 100%; height: auto; background: #e6ddcd; border-radius: 22px; padding: 14px 16px 10px; box-sizing: border-box; }
+.maths-page .maths-form-side h2 { font-size: 1.25rem; margin: 6px 0 0; }
+.maths-page .maths-form-side .contact-next-actions { display: grid; gap: 10px; width: 100%; }
+.maths-page .maths-form-side .button { width: 100%; justify-content: center; }
+@media (max-width: 860px) { .maths-page .sen-form-section.maths-form-paper { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; } .maths-page .maths-form-side { border-top: 1px solid var(--line); padding-top: 20px; } .maths-page .maths-form-art { max-width: 240px; } }
+/* Owner, 3 Dec: the example report matches the other cells (no paper, no tilt). */
+.maths-page .maths-report { background: var(--paper); color: inherit; border: 1px solid var(--line); border-radius: var(--radius-lg, 22px); box-shadow: none; transform: none; }
+.maths-page .maths-report h2, .maths-page .maths-report-list h3 { color: var(--heading, inherit); }
+.maths-page .maths-report-meta, .maths-page .maths-report-sign { color: inherit; opacity: .75; }
+.maths-page .maths-report-list li { border-top: 1px solid var(--line); }
+.maths-page .maths-report-list p { color: inherit; }
+:root[data-theme="light"] .maths-page .maths-report { box-shadow: none; }

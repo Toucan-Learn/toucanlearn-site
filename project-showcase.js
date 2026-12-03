@@ -12,7 +12,7 @@ export const projects = [
     { id: 'fizzy', name: 'Fizzy', lines: ['Light, bright red. Fizzy Extreme.'] },
     { id: 'ground-pinch', name: 'Ground Pinch', lines: ['It’s sweet, fast, cheap, and will help you destroy your enemies.'] },
   ] },
-  { id: 'piano', name: 'Piano', label: 'SEN · Music brain breaks', heading: 'Toucan piano', learning: 'A tool for a student, a few minutes at a time for productive brain breaks.', result: 'A custom keyboard, songs they can request and learn, and a fresh head for the next task.', poster: '/assets/projects/toucan-piano-home{size}-{sky}.webp?v=20261031-window-3', sectionPoster: '/assets/projects/toucan-piano-section{size}-{sky}.webp?v=20261031-window-3', alt: 'Toucan piano and pixel sky', type: 'piano' },
+  { id: 'piano', name: 'Piano', label: 'SEN · Music brain breaks', heading: 'Toucan piano', learning: 'A tool for a student, a few minutes at a time for productive brain breaks.', result: 'A custom keyboard, songs they can request and learn, and a fresh head for the next task.', poster: '/assets/projects/toucan-piano-home{size}-{sky}.webp?v=20261203-taller-1', sectionPoster: '/assets/projects/toucan-piano-section{size}-{sky}.webp?v=20261031-window-3', alt: 'Toucan piano and pixel sky', type: 'piano' },
 ];
 
 // Only the children's manual carousel includes the text-led introduction.
@@ -154,7 +154,7 @@ export function initShowcase(root) {
   const previewDecodes = new WeakMap();
   // The piano sky is picked once per page load, before its poster warms, so
   // the poster always shows the colours the live sky draws.
-  const requestedSky = new URLSearchParams(location.search).get('sky');
+  const requestedSky = globalThis.toucanPianoSky || new URLSearchParams(location.search).get('sky');
   const pianoSky = (SKY_PRESETS.find(sky => sky.id === requestedSky) || SKY_PRESETS[Math.floor(Math.random() * SKY_PRESETS.length)]).id;
   const warmPreview = (project, img) => {
     // Football and piano posters are captures of each carousel's live view

@@ -1658,3 +1658,5 @@ html body #main .framework-portrait-frame img[src*="owen-goalkeeper"]{ object-fi
 }
 @media (min-width: 1270px){.living-hero .hero-project-caption{ min-height: 86px; }
 }
+.hero-world [data-showcase]:has(> .showcase-fallback[data-sky]){ position: relative; }
+.hero-world .showcase-fallback[data-sky]{ position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-bottom: var(--showcase-bar) solid #0b2228; border-radius: 14px; background: #071219; object-fit: cover; object-position: center; }

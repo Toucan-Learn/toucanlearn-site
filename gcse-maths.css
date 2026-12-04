@@ -104,3 +104,30 @@ html[data-theme="light"] .maths-page .sen-form-section.maths-form-paper { box-sh
 .maths-page .maths-report-list li { border-top: 1px solid var(--line); }
 .maths-page .maths-report-list p { color: inherit; }
 :root[data-theme="light"] .maths-page .maths-report { box-shadow: none; }
+/* Owner, 4 Dec: price-band chips in the form. Tapping "Ask about" (or a chip) picks the band and paints the form card in that band's pixel colours. */
+.maths-page :is(.band-chip--emerging, .maths-form-paper[data-band="emerging"]) { --band-base: #163b2b; --band-overlay: linear-gradient(135deg, #153a2ad9, #19412fd4 60%, #1a3d2ecc); --band-accent: #a9e6bf; }
+.maths-page :is(.band-chip--academic, .maths-form-paper[data-band="academic"]) { --band-base: #0b3a46; --band-overlay: linear-gradient(135deg, #0b3a46e6, #10414be0 60%, #123441d9); --band-accent: #e9c37d; }
+.maths-page :is(.band-chip--specialist, .maths-form-paper[data-band="specialist"]) { --band-base: #171230; --band-overlay: linear-gradient(135deg, #120d2ae6, #23195acc 60%, #0d3a5ab3); --band-accent: #c9b8ff; }
+.maths-page .band-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.maths-page .band-choice legend { margin: 0 0 8px; padding: 0; font-weight: 700; }
+.maths-page .band-choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.maths-page .band-chip { position: relative; display: block; overflow: hidden; border-radius: 12px; cursor: pointer; color: #fff8ea; background: var(--band-base) url("assets/loading-pixel-sky.png") center / cover; image-rendering: pixelated; transition: opacity .2s ease, transform .15s ease; }
+.maths-page .band-chip::before { content: ""; position: absolute; inset: 0; background: var(--band-overlay); }
+.maths-page .band-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.maths-page .band-chip span { position: relative; display: block; padding: 9px 8px; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff2e; font-size: .9rem; font-weight: 700; line-height: 1.25; text-align: center; pointer-events: none; }
+.maths-page .band-chip b { display: block; font-size: 1.05rem; color: var(--band-accent); }
+.maths-page .band-chip:hover { transform: translateY(-1px); }
+.maths-page .band-chip input:checked + span { box-shadow: inset 0 0 0 2px #fff8ea; }
+.maths-page .band-chip input:focus-visible + span { outline: 3px solid var(--field-focus, #f08a3c); outline-offset: 2px; }
+.maths-page .band-choice-row:has(input:checked) .band-chip:not(:has(input:checked)) { opacity: .62; }
+.maths-page .sen-form-section.maths-form-paper { position: relative; isolation: isolate; }
+.maths-page .maths-form-paper::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--band-base, transparent); background-image: var(--band-overlay, none), url("assets/loading-pixel-sky.png"); background-size: cover, cover; background-position: center, center; image-rendering: pixelated; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.maths-page .maths-form-paper[data-band]::before { opacity: 1; }
+.maths-page .sen-form-section.maths-form-paper[data-band] { color: #f3efe4; border-color: #ffffff2e; }
+.maths-page .maths-form-paper[data-band] :is(h2, legend, label) { color: #fff8ea; }
+.maths-page .maths-form-paper[data-band] :is(.field small, .form-use-note) { color: #f3efe4d9; }
+.maths-page .maths-form-paper[data-band] .form-use-note a { color: var(--band-accent); }
+.maths-page .maths-form-paper[data-band] .field-error { color: #ffb4a8; }
+.maths-page .maths-form-paper[data-band] .maths-form-side { border-top-color: #ffffff2e; }
+.maths-page .maths-form-paper[data-band] .maths-form-side .button { color: #fff8ea; border-color: #ffffff59; background: #ffffff12; }
+.maths-page .maths-form-paper[data-band] .maths-form-side .button:hover { background: #ffffff24; }

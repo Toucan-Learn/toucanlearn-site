@@ -200,3 +200,9 @@
   #main .concept-content > .sen-offer { order: 0; }
   #main .concept-content > .concept-proof { order: 1; }
 }
+/* Owner, 9 Dec: phones show stars and the starting price under the button, inside the first screen.
+   Laptops already show both on their first screen, so they are unchanged. */
+#main .maths-quick { display: none; }
+@media (max-width: 800px) {
+  #main .maths-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: -4px 0 0; font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+}

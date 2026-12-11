@@ -50,9 +50,9 @@
  "Prices": "Precios",
  "One fixed price. No fees or subscriptions.": "Un precio fijo. Sin comisiones ni suscripciones.",
  "<strong class=\"band-tag\">To start</strong> <span>Free</span> first session": "<strong class=\"band-tag\">Para empezar</strong> <span>Gratis</span> primera sesión",
- "With your diagnostic report. <a class=\"band-pick\" href=\"#free-session\">Request my free session →</a>": "Con tu informe diagnóstico. <a class=\"band-pick\" href=\"#free-session\">Solicitar mi sesión gratuita →</a>",
  "<strong class=\"band-tag\">Launch offer</strong> <span>£18.75</span> each, your first 5 lessons": "<strong class=\"band-tag\">Oferta de lanzamiento</strong> <span>18,75 £</span> cada una, tus 5 primeras clases",
- "Normally £25 · next 10 new learners.": "Antes 25 £ · para los próximos 10 alumnos nuevos.",
+ "Normally £25 · next 10 new learners.": "Antes 25 £ · próximos 10 alumnos nuevos.",
  "<strong class=\"band-tag\">After that</strong> <span>£25</span> per one-hour lesson": "<strong class=\"band-tag\">Después</strong> <span>25 £</span> por clase de una hora",
- "Weekly written reports included.": "Informes escritos semanales incluidos."
+ "Weekly written reports included.": "Informes escritos semanales incluidos.",
+ "With your diagnostic report.": "Con tu informe diagnóstico."
 }

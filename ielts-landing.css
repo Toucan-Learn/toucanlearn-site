@@ -1,0 +1,26 @@
+/* IELTS ad landing (11 Dec): the maths page's wide layout (owner, 5 Dec) with IELTS-only pieces.
+   Everything else comes from maths-layout.css, gcse-maths.css and sen-tutoring.css. */
+.mt-amin { --mt-pos: 50% 22%; --mt-zoom: 1.5; }
+#main .sen-offer, #main .ielts-tests { scroll-margin-top: calc(var(--sen-header-height, 95px) + 16px); }
+/* Two reviews, not three. */
+@media (min-width: 1101px) {
+  #main .concept-people .sen-review-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+/* How we prepare: six short text cells, two across. */
+#main .ielts-prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 14px; }
+#main .ielts-cell { min-width: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+#main .ielts-cell h3 { margin: 0 0 4px; font-size: 1.0625rem; line-height: 1.3; }
+#main .ielts-cell p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+/* Which test do you need: one row of four. */
+#main .ielts-tests { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+#main .ielts-tests h2 { margin: 0; }
+#main .ielts-tests-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+#main .ielts-tests .sen-small { margin: 0; }
+@media (min-width: 1101px) {
+  #main .ielts-tests { margin-top: 24px; }
+  #main .ielts-tests h2 { font-size: 1.75rem; }
+}
+@media (max-width: 800px) {
+  #main .ielts-prep-grid, #main .ielts-tests-grid { grid-template-columns: minmax(0, 1fr); }
+  #main .ielts-cell { padding: 12px 0; }
+}

@@ -25,20 +25,20 @@
   #main .ielts-prep-grid, #main .ielts-tests-grid { grid-template-columns: minmax(0, 1fr); }
   #main .ielts-cell { padding: 12px 0; }
 }
-/* Owner, 11 Dec: one fixed price in place of the three bands: £25 a lesson, and the launch offer
-   of the first 5 lessons at £18.75 each (25% off) for the next 10 new learners.
-   Phones show the offer under the button; laptops already show it on the first screen. */
-#main .sen-offer .pricing-bands.ielts-one-price { grid-template-columns: minmax(0, 1fr); }
-#main .ielts-one-price .price-band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 18px 24px; cursor: default; }
-#main .ielts-one-price .price-band:hover, #main .ielts-one-price .price-band:focus-within { transform: none; }
-#main .sen-offer .ielts-one-price dt { font-size: 1rem; line-height: 1.3; }
-#main .sen-offer .ielts-one-price dt span { display: block; font-size: 2.75rem; line-height: 1; letter-spacing: -.03em; }
-#main .sen-offer .ielts-one-price dd { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
-#main .sen-offer .ielts-one-price .band-tag { margin-bottom: 6px; font-size: .8125rem; }
-#main .sen-offer .ielts-one-price .band-pick { font-size: .9375rem; margin-top: 6px; }
-@media (max-width: 800px) {
-  #main .ielts-one-price .price-band { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; }
-}
+/* Owner, 11 Dec: one fixed price in place of the three bands, shown as three steps:
+   free first session, then the launch offer (first 5 lessons at £18.75 each, 25% off,
+   next 10 new learners), then £25 a lesson.
+   Phones also show the offer under the button. */
+#main .sen-offer .ielts-prices .price-band { cursor: default; }
+#main .sen-offer .ielts-prices .price-band:hover, #main .sen-offer .ielts-prices .price-band:focus-within { transform: none; }
+#main .sen-offer .ielts-prices dt { font-size: .9375rem; line-height: 1.3; }
+#main .sen-offer .ielts-prices dt span { display: block; margin: 2px 0; font-size: 2.25rem; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
+#main .sen-offer .ielts-prices dd { margin-top: 6px; }
+#main .sen-offer .ielts-prices .band-tag { margin-bottom: 8px; background: none; color: #fff8ea; box-shadow: inset 0 0 0 1px #fff8ea80; }
+#main .sen-offer .ielts-prices .ielts-price-offer { outline: 2px solid #e9c37d; outline-offset: -2px; }
+#main .sen-offer .ielts-prices .ielts-price-offer .band-tag { background: #e9c37d; color: #0b3f51; box-shadow: none; }
+/* Owner, 11 Dec: Chemi's new photo (the bench photo), already cropped square to his face. */
+.mt-chemi { --mt-pos: 50% 45%; --mt-zoom: 1; }
 #main .ielts-offer-line { display: none; }
 @media (max-width: 800px) {
   #main .ielts-offer-line { display: block; margin: -4px 0 0; font-size: .9375rem; font-weight: 500; line-height: 1.4; }

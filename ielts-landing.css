@@ -26,7 +26,7 @@
   #main .ielts-cell { padding: 12px 0; }
 }
 /* Owner, 11 Dec: one fixed price in place of the three bands: £25 a lesson, and the launch offer
-   of 10 lessons for £187.50 for the next 10 new learners.
+   of the first 5 lessons at £18.75 each (25% off) for the next 10 new learners.
    Phones show the offer under the button; laptops already show it on the first screen. */
 #main .sen-offer .pricing-bands.ielts-one-price { grid-template-columns: minmax(0, 1fr); }
 #main .ielts-one-price .price-band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 18px 24px; cursor: default; }

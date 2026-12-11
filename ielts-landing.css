@@ -40,10 +40,10 @@
 #main .sen-offer .ielts-prices dt span { display: block; margin: 2px 0; font-size: 2.25rem; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
 #main .sen-offer .ielts-prices dd { margin-top: 6px; color: #fff8ea; opacity: 1; }
 #main .sen-offer .ielts-prices .band-tag { margin-bottom: 8px; background: #fff8ea; color: #0b3f51; }
-/* Owner, 11 Dec (later): the green cell is built like the teal £18.75 cell: one dark tone
-   (no second colour), the same wash strength, and the same calm slice of the pixel sky
-   in place of the busier starry one. */
-#main .sen-offer .ielts-prices .price-band--emerging { --band-base: #0b3324; --band-overlay: linear-gradient(135deg, #0b3324e6, #0f3d2be0 60%, #103527d9); background-position: center; }
+/* Owner, 11 Dec (later): the green cell keeps the lighter shade he liked (dark corner, lifting
+   and thinning towards the far corner so the pixel art shows) but stays green all the way
+   across, with no second colour. Same calm slice of the pixel sky as the other two cells. */
+#main .sen-offer .ielts-prices .price-band--emerging { --band-base: #0a2619; --band-overlay: linear-gradient(135deg, #08241ae6, #0e5236cc 60%, #105f3db3); background-position: center; }
 #main .sen-offer .ielts-prices .price-band--emerging dt span { color: #a9f0c4; }
 /* Owner, 11 Dec: Chemi's new photo (the bench photo), already cropped square to his face. */
 .mt-chemi { --mt-pos: 50% 45%; --mt-zoom: 1; }

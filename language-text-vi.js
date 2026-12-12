@@ -14,6 +14,7 @@ window.toucanText = {
  "Enter your phone number.": "Vui lòng nhập số điện thoại.",
  "Enter a valid email address.": "Vui lòng nhập địa chỉ email hợp lệ.",
  "Enter 7–15 digits, with an optional + and country code.": "Vui lòng nhập 7–15 chữ số, có thể thêm dấu + và mã quốc gia.",
+ "Add your country code, e.g. +34 642 687 907.": "Vui lòng thêm mã quốc gia, ví dụ +34 642 687 907.",
  "Please wait a few seconds, then send your enquiry.": "Vui lòng đợi vài giây rồi gửi yêu cầu.",
  "Please check your enquiry.": "Vui lòng kiểm tra lại thông tin yêu cầu.",
  "The enquiry form is being set up; no information has been sent.": "Biểu mẫu đang được thiết lập; chưa có thông tin nào được gửi.",

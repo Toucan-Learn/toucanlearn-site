@@ -38,39 +38,29 @@ var EnquiryRules = (function () {
     if (data.email && !/^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(data.email)) errors.email = "Enter a valid email address.";
     if (data.phone) {
       var phone = data.phone.replace(/[ ()-]/g, "");
-      if (!/^\+?\d{7,15}$/.test(phone)) errors.phone = "Enter 7–15 digits, with an optional + and country code.";
+      // Owner, 12 Dec: a bare local number can't be reached. A phone needs + and its country code,
+      // or to be a UK number written 0 + 10 digits (07…).
+      if (!/^(?:\+[1-9]\d{6,14}|0\d{10})$/.test(phone)) errors.phone = "Add your country code, e.g. +34 642 687 907.";
     }
     if (!/^\d{13}$/.test(data.loaded_at || "") || Number(data.loaded_at) > now || now - Number(data.loaded_at) < 3000) {
       errors.loaded_at = "Please wait a few seconds, then send your enquiry.";
     }
     return { ok: Object.keys(errors).length === 0, data: data, errors: errors };
   }
-  // The short form uses the existing backend's email/phone and reply fields.
+  // The short form asks for an email (required) and a phone (optional), under the backend's own keys.
   function validateShort(input, now) {
     var data = Object.assign({}, input);
-    var contact = data["Email or phone"];
-    var contactError = "Enter a valid email address or phone number.";
-    delete data["Email or phone"];
-    if (typeof contact !== "string" || contact.length > 254) {
-      return { ok: false, data: data, errors: { "Email or phone": contactError } };
-    }
-    contact = clean(contact);
-    var email = contact.indexOf("@") !== -1;
-    data["Reply method"] = email ? "email" : "call";
-    delete data.email;
-    delete data.phone;
-    data[email ? "email" : "phone"] = contact;
+    // An empty phone box is left out; a phone, when given, is how we reply.
+    if (typeof data.phone === "string" && !clean(data.phone)) delete data.phone;
+    data["Reply method"] = data.phone ? "call" : "email";
     if ((data["Support requested"] || "").length > 200) {
       return { ok: false, data: data, errors: { "Support requested": "Please keep this field within 200 characters." } };
     }
     var result = validate(data, now, true);
+    // Owner, 12 Dec: always ask for an email, so one mistyped phone number can't lose the enquiry.
+    if (!result.data.email && !result.errors.email) { result.ok = false; result.errors.email = "Enter your email address."; }
     // Owner, 19 Nov: the help field is required, so we know who it's for and what they need.
     if (!(data["Support requested"] || "").trim()) { result.ok = false; result.errors["Support requested"] = "Tell us a little about what you'd like help with."; }
-    if (result.errors.email || result.errors.phone) {
-      result.errors["Email or phone"] = contactError;
-      delete result.errors.email;
-      delete result.errors.phone;
-    }
     return result;
   }
   return { validate: validate, validateShort: validateShort, clean: clean, limits: limits };
@@ -114,7 +104,7 @@ var EnquiryRules = (function () {
   formFields.disabled = false;
 
   const controls = shortForm ? {
-    "Contact name": "contact-name", "Email or phone": "reply-contact", "Support requested": "support-needed"
+    "Contact name": "contact-name", "email": "contact-email", "phone": "contact-phone", "Support requested": "support-needed"
   } : {
     "Contact name": "contact-name", "Learner": "learner-child", "Age or school year": "age-year",
     "Subject": "subject", "Support requested": "support-needed", "Desired lesson rate": "desired-lesson-rate", "Preferred format": "format-online",

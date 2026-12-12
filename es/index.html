@@ -641,9 +641,14 @@
               <span class="field-error" id="contact-name-error"></span>
             </div>
             <div class="ah-field">
-              <label for="reply-contact">Correo electrónico o teléfono</label>
-              <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="reply-contact-error" required />
-              <span class="field-error" id="reply-contact-error"></span>
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" name="email" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="contact-email-error" required />
+              <span class="field-error" id="contact-email-error"></span>
+            </div>
+            <div class="ah-field">
+              <label for="contact-phone">Teléfono, con prefijo del país (opcional)</label>
+              <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+              <span class="field-error" id="contact-phone-error"></span>
             </div>
             <div class="ah-field">
               <label for="support-needed">¿En qué te gustaría recibir ayuda?</label>
@@ -673,8 +678,8 @@
   <script src="/consent.js?v=20261031-clones-1"></script>
   <script src="/launch-offer.js?v=20261031-clones-1"></script>
   <script src="/campaigns.js?v=20261121-consent-1"></script>
-  <script src="/contact.js?v=20261121-backup-1"></script>
-  <script src="/app-home.js?v=20261130-tablet-1"></script>
+  <script src="/contact.js?v=20261212-phone-1"></script>
+  <script src="/app-home.js?v=20261212-phone-1"></script>
   <script src="/review-fit.js?v=20261130-fit-1" defer></script>
 </body>
 </html>

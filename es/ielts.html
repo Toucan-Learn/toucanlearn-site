@@ -270,16 +270,21 @@
                 <label for="company-website">Deja este campo vacío</label>
                 <input id="company-website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off" />
               </div>
+              <div class="field">
+                <label for="contact-name">Tu nombre</label>
+                <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
+                <span class="field-error" id="contact-name-error"></span>
+              </div>
               <div class="fields-two">
                 <div class="field">
-                  <label for="contact-name">Tu nombre</label>
-                  <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
-                  <span class="field-error" id="contact-name-error"></span>
+                  <label for="contact-email">Correo electrónico</label>
+                  <input id="contact-email" name="email" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="contact-email-error" required />
+                  <span class="field-error" id="contact-email-error"></span>
                 </div>
                 <div class="field">
-                  <label for="reply-contact">Correo electrónico o teléfono</label>
-                  <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" aria-describedby="reply-contact-error" required />
-                  <span class="field-error" id="reply-contact-error"></span>
+                  <label for="contact-phone">Teléfono, con prefijo del país (opcional)</label>
+                  <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                  <span class="field-error" id="contact-phone-error"></span>
                 </div>
               </div>
               <div class="field">
@@ -319,7 +324,7 @@
   <script src="/site.js"></script>
   <script src="/consent.js?v=20261031-clones-1"></script>
   <script src="/launch-offer.js?v=20261031-clones-1"></script>
-  <script src="/contact.js?v=20261121-backup-1"></script>
+  <script src="/contact.js?v=20261212-phone-1"></script>
     <script src="/review-fit.js?v=20261130-fit-1" defer></script>
   <!-- Owner, 30 Nov: one tap to call or WhatsApp on phones (the first ad family phoned). -->
   <div class="sen-callbar" data-sen-callbar hidden>

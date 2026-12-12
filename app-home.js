@@ -252,11 +252,6 @@
     e.preventDefault();
     showSheet(bookSheet);
   });
-  const contact = $('#reply-contact');
-  contact.addEventListener('input', () => {
-    // A phone keyboard once they start typing digits; the email keyboard otherwise.
-    contact.inputMode = /^[+\d\s()-]{2,}$/.test(contact.value) ? 'tel' : 'email';
-  });
 
   /* ---------- Sticky bar: after the hero button leaves view; never over the menu, sheets, dialogs or typing ---------- */
   const heroCta = $('[data-ah-hero-cta]');

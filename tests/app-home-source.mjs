@@ -33,11 +33,11 @@ const formOf = html => html.match(/<form\b[^>]*id="enquiry-form"[\s\S]*?<\/form>
 const attr = (html, name) => html.match(new RegExp(`${name}="([^"]+)"`))[1];
 const names = html => [...formOf(html).matchAll(/\bname="([^"]+)"/g)].map(m => m[1]).sort();
 assert.deepEqual(names(home), names(contact), 'Same field names as the contact form');
-assert.deepEqual(names(home), ['Campaign name', 'Campaign source', 'Contact name', 'Email or phone', 'Support requested', 'Traffic medium', 'Traffic source', 'loaded_at', 'website']);
+assert.deepEqual(names(home), ['Campaign name', 'Campaign source', 'Contact name', 'Support requested', 'Traffic medium', 'Traffic source', 'email', 'loaded_at', 'phone', 'website']);
 assert.equal(attr(formOf(home), 'data-form-endpoint'), attr(formOf(contact), 'data-form-endpoint'));
 assert.equal(attr(formOf(home), 'data-enquiry-mode'), 'short');
 assert.doesNotMatch(formOf(home), /data-success-message/, 'Success goes to the thank-you page, as on the contact page');
-for (const id of ['enquiry-fields', 'submit-button', 'form-message', 'loaded-at', 'campaign-source', 'contact-name-error', 'reply-contact-error', 'support-needed-error'])
+for (const id of ['enquiry-fields', 'submit-button', 'form-message', 'loaded-at', 'campaign-source', 'contact-name-error', 'contact-email-error', 'contact-phone-error', 'support-needed-error'])
   assert(formOf(home).includes(`id="${id}"`), `contact.js finds #${id}`);
 assert.equal(home.match(/src="contact\.js\?v=([^"]+)"/)[1], contact.match(/src="contact\.js\?v=([^"]+)"/)[1]);
 assert(home.indexOf('src="contact.js') > home.indexOf('id="enquiry-form"'), 'contact.js runs after the form is parsed');

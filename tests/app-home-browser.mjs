@@ -98,7 +98,7 @@ const scrollToSel = (page, selector) => page.evaluate(s => {
   assert.equal(posts.length, 0);
   assert.notEqual(await page.$eval('#contact-name-error', el => el.textContent), '');
   await page.type('#contact-name', 'Test Parent');
-  await page.type('#reply-contact', 'test@example.com');
+  await page.type('#contact-email', 'test@example.com');
   await page.type('#support-needed', 'GCSE maths');
   await wait(3200); // contact.js rejects forms sent within three seconds of loading.
   await Promise.all([page.waitForNavigation({ timeout: 15000 }), page.click('#submit-button')]);

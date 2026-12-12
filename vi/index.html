@@ -641,9 +641,14 @@
               <span class="field-error" id="contact-name-error"></span>
             </div>
             <div class="ah-field">
-              <label for="reply-contact">Email hoặc số điện thoại</label>
-              <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="reply-contact-error" required />
-              <span class="field-error" id="reply-contact-error"></span>
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="contact-email-error" required />
+              <span class="field-error" id="contact-email-error"></span>
+            </div>
+            <div class="ah-field">
+              <label for="contact-phone">Số điện thoại, kèm mã quốc gia (không bắt buộc)</label>
+              <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+              <span class="field-error" id="contact-phone-error"></span>
             </div>
             <div class="ah-field">
               <label for="support-needed">Bạn muốn được hỗ trợ về điều gì?</label>
@@ -673,8 +678,8 @@
   <script src="/consent.js?v=20261031-clones-1"></script>
   <script src="/launch-offer.js?v=20261031-clones-1"></script>
   <script src="/campaigns.js?v=20261121-consent-1"></script>
-  <script src="/contact.js?v=20261121-backup-1"></script>
-  <script src="/app-home.js?v=20261130-tablet-1"></script>
+  <script src="/contact.js?v=20261212-phone-1"></script>
+  <script src="/app-home.js?v=20261212-phone-1"></script>
   <script src="/review-fit.js?v=20261130-fit-1" defer></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ window.toucanText = {
  "Enter your phone number.": "Saisissez votre numéro de téléphone.",
  "Enter a valid email address.": "Saisissez une adresse e-mail valide.",
  "Enter 7–15 digits, with an optional + and country code.": "Saisissez 7 à 15 chiffres, avec éventuellement + et l’indicatif du pays.",
+ "Add your country code, e.g. +34 642 687 907.": "Ajoutez l’indicatif de votre pays, par ex. +34 642 687 907.",
  "Please wait a few seconds, then send your enquiry.": "Attendez quelques secondes, puis envoyez votre demande.",
  "Please check your enquiry.": "Vérifiez votre demande.",
  "The enquiry form is being set up; no information has been sent.": "Le formulaire est en cours de configuration ; aucune information n’a été envoyée.",

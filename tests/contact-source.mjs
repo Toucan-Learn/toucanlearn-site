@@ -57,7 +57,7 @@ assert.doesNotMatch(currentHtml, /07307 045816/);
 for (const [from, to] of [
   ['WhatsApp +44 7307 045816', 'WhatsApp 07307 045816'],
   [guarantee, 'Changed guarantee.'],
-  ['name="Email or phone"', 'name="Changed reply field"'],
+  ['name="email"', 'name="Changed reply field"'],
   ['data-enquiry-mode="short"', 'data-enquiry-mode="long"'],
   ['data-form-endpoint="https://script.google.com/', 'data-form-endpoint="https://example.invalid/'],
   ["style-src 'self'", "style-src 'self' 'unsafe-inline'"],
@@ -415,7 +415,8 @@ for (const Subject of ['', ...subjects]) {
     assert.equal(tooLong.elements.get('support-needed').getAttribute('aria-invalid'), 'true');
   }
 }
-for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (202) 555-0123', '+84 901 234 567', '+33 6 12 34 56 78', '1234567', '+123456789012345']) {
+// Owner, 12 Dec: a phone needs + and its country code, or to be a UK number written 0 + 10 digits.
+for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (202) 555-0123', '+84 901 234 567', '+33 6 12 34 56 78', '+34 642 687 907', '+123456789012345']) {
   for (const reply of ['call', 'text', 'whatsapp']) {
     const data = { ...valid, 'Reply method': reply, phone };
     assert.equal(rules.validate(data, now).ok, true, `Accept ${phone} for ${reply}`);
@@ -423,7 +424,7 @@ for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (
     assert.equal(page.requests.length, 1); assert.equal(page.requests[0].body.get('phone'), phone);
   }
 }
-for (const phone of ['', '123456', '+1234567890123456', '++447309639095', '44+7309639095', 'call-me', '+44.7309639095']) {
+for (const phone of ['', '123456', '1234567', '642687907', '0034642687907', '+0642687907', '+1234567890123456', '++447309639095', '44+7309639095', 'call-me', '+44.7309639095']) {
   const data = { ...valid, 'Reply method': 'call', phone };
   assert.equal(rules.validate(data, now).ok, false, `Reject ${phone}`);
   const page = enquiry(data); await page.submit(); assert.equal(page.requests.length, 0);
@@ -447,31 +448,36 @@ console.log('PASS: Short contact form plus legacy Subject select, progressive en
 const shortFields = [...currentHtml.matchAll(/<(input|textarea|select)\b([^>]+)>/g)]
   .filter(([, , attrs]) => !/type="hidden"|name="website"/.test(attrs))
   .map(([, , attrs]) => attrs.match(/name="([^"]+)"/)?.[1]).filter(Boolean);
-assert.deepEqual(shortFields, ['Contact name', 'Email or phone', 'Support requested']);
+// Owner, 12 Dec: email (required) and phone (optional) are separate boxes.
+assert.deepEqual(shortFields, ['Contact name', 'email', 'phone', 'Support requested']);
+assert.match(currentHtml.match(/<input id="contact-email"[^>]+>/)[0], /required/);
+assert.doesNotMatch(currentHtml.match(/<input id="contact-phone"[^>]+>/)[0], /required/);
 assert.match(currentHtml, /id="support-needed"[^>]*type="text"[^>]*maxlength="200"/);
 // Owner, 19 Nov: the help field is now required (we need some info to match a tutor).
 assert.match(currentHtml.match(/<input id="support-needed"[^>]+>/)[0], /required/);
 assert.equal(currentHtml.match(/data-form-endpoint="([^"]+)"/)[1], html.match(/data-form-endpoint="([^"]+)"/)[1]);
-for (const contact of ['test@example.invalid', '+84 901 234 567', '07309 639095']) {
+for (const phone of ['', '+84 901 234 567', '07309 639095']) {
   for (const goal of ['Help with English.', 'x'.repeat(200)]) { // an empty goal is now refused
-    const input = { 'Contact name': 'Synthetic Test', 'Email or phone': contact, 'Support requested': goal, loaded_at: String(now - 5000), 'Campaign source': 'children' };
+    const input = { 'Contact name': 'Synthetic Test', email: 'test@example.invalid', phone, 'Support requested': goal, loaded_at: String(now - 5000), 'Campaign source': 'children' };
     const page = enquiry(input, 'ok', { markup: currentHtml }); await page.submit();
     assert.equal(page.requests.length, 1);
     const sent = page.requests[0].body;
     assert.equal(sent.has('Email or phone'), false);
     assert.equal(sent.has('Learner'), false, 'Do not invent learner details before the reply');
-    assert.equal(sent.get(contact.includes('@') ? 'email' : 'phone'), contact);
+    assert.equal(sent.get('email'), 'test@example.invalid', 'The email is always sent');
+    assert.equal(sent.get('phone'), phone || null, 'A phone is sent only when given');
+    assert.equal(sent.get('Reply method'), phone ? 'call' : 'email');
     assert.equal(sent.get('Support requested'), goal);
     assert.equal(sent.get('Campaign source'), 'children');
     assert.deepEqual(page.redirects, ['thank-you']);
   }
 }
-for (const [field, value, focus] of [['Contact name', '', 'contact-name'], ['Email or phone', '', 'reply-contact'], ['Email or phone', 'invalid', 'reply-contact'], ['Email or phone', 'a@b', 'reply-contact'], ['Email or phone', '+1234567890123456', 'reply-contact'], ['Support requested', 'x'.repeat(201), 'support-needed'], ['Support requested', '', 'support-needed']]) {
-  const page = enquiry({ 'Contact name': 'Synthetic Test', 'Email or phone': 'test@example.invalid', 'Support requested': 'Help with English.', loaded_at: String(now - 5000), [field]: value }, 'ok', { markup: currentHtml });
+for (const [field, value, focus] of [['Contact name', '', 'contact-name'], ['email', '', 'contact-email'], ['email', 'invalid', 'contact-email'], ['email', 'a@b', 'contact-email'], ['phone', '+1234567890123456', 'contact-phone'], ['phone', '642687907', 'contact-phone'], ['Support requested', 'x'.repeat(201), 'support-needed'], ['Support requested', '', 'support-needed']]) {
+  const page = enquiry({ 'Contact name': 'Synthetic Test', email: 'test@example.invalid', phone: '', 'Support requested': 'Help with English.', loaded_at: String(now - 5000), [field]: value }, 'ok', { markup: currentHtml });
   await page.submit(); assert.equal(page.requests.length, 0); assert.equal(page.focused, focus);
 }
 for (const outcome of ['network', 'timeout', 'http-error', 'rejected']) {
-  const page = enquiry({ 'Contact name': 'Synthetic Test', 'Email or phone': 'test@example.invalid', 'Support requested': 'Help with English.', loaded_at: String(now - 5000) }, outcome, { markup: currentHtml });
+  const page = enquiry({ 'Contact name': 'Synthetic Test', email: 'test@example.invalid', phone: '', 'Support requested': 'Help with English.', loaded_at: String(now - 5000) }, outcome, { markup: currentHtml });
   await page.submit(); assert.equal(page.requests.length, 1); assert.equal(page.redirects.length, 0);
   assert.equal(page.elements.get('submit-button').disabled, false);
   assert.equal(page.focused, 'form-message'); assert.equal(page.timers.size, 0);

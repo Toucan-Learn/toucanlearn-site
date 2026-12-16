@@ -176,7 +176,7 @@
         <p class="maths-team-intro">Ti abbiniamo all’insegnante giusto, e il nostro fondatore legge ogni resoconto settimanale.</p>
         <ul class="maths-team-grid" role="list">
           <li class="maths-team-card" data-tutor="sara">
-            <span class="maths-team-photo mt-sara"><img src="/assets/team/sara-avatar-400.webp?v=20261211-1" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
+            <span class="maths-team-photo mt-sara"><img src="/assets/team/sara-avatar-400.webp?v=20261211-3" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
             <h3><a href="/it/team#sara">Sara</a></h3>
             <p class="maths-team-role">Parla italiano</p>
             <ul class="maths-team-subjects" role="list" aria-label="Insegna"><li class="is-maths">Inglese per chi parla italiano</li><li>Italiano</li></ul>
@@ -184,7 +184,7 @@
             <p class="maths-team-where">Online · In presenza, Bristol</p>
           </li>
           <li class="maths-team-card" data-tutor="aaron">
-            <span class="maths-team-photo mt-aaron"><img src="/assets/team/aaron-avatar-400.webp?v=20261201-2" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
+            <span class="maths-team-photo mt-aaron"><img src="/assets/team/aaron-wide-400.webp?v=20261211-1" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
             <h3><a href="/it/team#aaron">Aaron</a></h3>
             <p class="maths-team-role">Qualifica CELTA</p>
             <ul class="maths-team-subjects" role="list" aria-label="Insegna"><li class="is-maths">IELTS e inglese per gli esami</li><li>Matematica</li><li>Scienze</li><li>Arte</li></ul>
@@ -192,7 +192,7 @@
             <p class="maths-team-where">Online</p>
           </li>
           <li class="maths-team-card" data-tutor="joan">
-            <span class="maths-team-photo mt-chemi"><img src="/assets/team/chemi-bench-400.webp?v=20261211-1" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
+            <span class="maths-team-photo mt-chemi"><img src="/assets/team/chemi-bench-400.webp?v=20261211-2" alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
             <h3><a href="/it/team#joan">Joan</a></h3>
             <p class="maths-team-role">Parla spagnolo</p>
             <ul class="maths-team-subjects" role="list" aria-label="Insegna"><li class="is-maths">Inglese per chi parla spagnolo</li><li>Spagnolo</li><li>Matematica</li><li>BES</li></ul>
@@ -271,16 +271,21 @@
                 <label for="company-website">Lascia vuoto questo campo</label>
                 <input id="company-website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off" />
               </div>
+              <div class="field">
+                <label for="contact-name">Il tuo nome</label>
+                <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
+                <span class="field-error" id="contact-name-error"></span>
+              </div>
               <div class="fields-two">
                 <div class="field">
-                  <label for="contact-name">Il tuo nome</label>
-                  <input id="contact-name" name="Contact name" type="text" maxlength="120" autocomplete="name" aria-describedby="contact-name-error" required />
-                  <span class="field-error" id="contact-name-error"></span>
+                  <label for="contact-email">E-mail</label>
+                  <input id="contact-email" name="email" type="text" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="contact-email-error" required />
+                  <span class="field-error" id="contact-email-error"></span>
                 </div>
                 <div class="field">
-                  <label for="reply-contact">Email o telefono</label>
-                  <input id="reply-contact" name="Email or phone" type="text" maxlength="254" autocomplete="email" aria-describedby="reply-contact-error" required />
-                  <span class="field-error" id="reply-contact-error"></span>
+                  <label for="contact-phone">Telefono, con prefisso del paese (facoltativo)</label>
+                  <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                  <span class="field-error" id="contact-phone-error"></span>
                 </div>
               </div>
               <div class="field">
@@ -320,7 +325,7 @@
   <script src="/site.js"></script>
   <script src="/consent.js?v=20261031-clones-1"></script>
   <script src="/launch-offer.js?v=20261031-clones-1"></script>
-  <script src="/contact.js?v=20261121-backup-1"></script>
+  <script src="/contact.js?v=20261212-phone-1"></script>
     <script src="/review-fit.js?v=20261130-fit-1" defer></script>
   <!-- Owner, 30 Nov: one tap to call or WhatsApp on phones (the first ad family phoned). -->
   <div class="sen-callbar" data-sen-callbar hidden>

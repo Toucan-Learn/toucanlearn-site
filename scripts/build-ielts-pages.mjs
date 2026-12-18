@@ -34,6 +34,10 @@ export function build(lang, english = read('ielts.html')) {
   // Each language's enquiries are counted on their own.
   swap('id="campaign-source" value="ielts-landing"', `id="campaign-source" value="ielts-landing-${lang}"`, 1);
   html = html.replace(/\n\s*<script src="[^"]*sen-bands\.js[^"]*"><\/script>/, '');
+  // Only the English page hands Spanish and Italian browsers over; its copies never do.
+  const handover = /\n\s*<script src="[^"]*ielts-language\.js[^"]*"><\/script>/;
+  if (!handover.test(html)) throw new Error(`${lang}/ielts: hand-over script not found`);
+  html = html.replace(handover, '');
   const card = new RegExp(`\\s*<li class="maths-team-card" data-tutor="${pages[lang].first}">[\\s\\S]*?\\n          <\\/li>`);
   const first = html.match(card);
   if (!first) throw new Error(`${lang}/ielts: tutor card not found`);

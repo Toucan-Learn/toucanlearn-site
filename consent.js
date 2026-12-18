@@ -22,7 +22,8 @@
     window.location.reload();
   });
 
-  if (isOff()) return;
+  // toucanHandover: /ielts is passing this visitor to their own language's page, which records the visit.
+  if (isOff() || window.toucanHandover) return;
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
   window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
   const script = document.createElement('script');

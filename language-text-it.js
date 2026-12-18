@@ -15,6 +15,7 @@ window.toucanText = {
  "Enter a valid email address.": "Inserisci un indirizzo e-mail valido.",
  "Enter 7–15 digits, with an optional + and country code.": "Inserisci da 7 a 15 cifre, eventualmente con + e il prefisso del paese.",
  "Add your country code, e.g. +34 600 000 000.": "Aggiungi il prefisso del tuo paese, ad es. +34 600 000 000.",
+ "Check your phone number.": "Controlla il numero di telefono.",
  "Please wait a few seconds, then send your enquiry.": "Attendi qualche secondo, poi invia la richiesta.",
  "Please check your enquiry.": "Controlla la tua richiesta.",
  "The enquiry form is being set up; no information has been sent.": "Il modulo è in fase di configurazione; non è stata inviata alcuna informazione.",

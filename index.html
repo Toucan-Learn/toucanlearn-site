@@ -42,7 +42,7 @@
   <script src="team-carousel.js?v=20261101-mobile-review-1" defer></script>
   <link rel="stylesheet" href="consent.css?v=20261031-clarity-1" />
   <link rel="stylesheet" href="opening-offer.css?v=20261130-tablet-1" />
-  <link rel="stylesheet" media="(max-width: 767px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" href="app-home.css?v=20261203-paper-1" />
+  <link rel="stylesheet" media="(max-width: 767px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" href="app-home.css?v=20261219-code-1" />
   <link rel="stylesheet" href="/measurement.css?v=20261121-1" />
   <script src="/measurement.js?v=20261125-nopopup-1" defer></script>
   <link rel="stylesheet" href="/language-switch.css?v=20261101-flags-4" />
@@ -644,8 +644,11 @@
               <span class="field-error" id="contact-email-error"></span>
             </div>
             <div class="ah-field">
-              <label for="contact-phone">Phone, with country code (optional)</label>
-              <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+              <label for="contact-phone">Phone</label>
+              <div class="phone-row">
+              <span class="phone-code"><span class="phone-code-text" aria-hidden="true">+44</span><select id="contact-phone-code" aria-label="Country code"><option value="GB">+44</option></select></span>
+              <input id="contact-phone" name="phone" type="text" maxlength="30" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+              </div>
               <span class="field-error" id="contact-phone-error"></span>
             </div>
             <div class="ah-field">
@@ -682,7 +685,7 @@
   <script src="consent.js?v=20261031-clones-1"></script>
   <script src="launch-offer.js?v=20261031-clones-1"></script>
   <script src="campaigns.js?v=20261121-consent-1"></script>
-  <script src="contact.js?v=20261219-example-1"></script>
+  <script src="contact.js?v=20261219-code-1"></script>
   <script src="app-home.js?v=20261212-phone-1"></script>
   <script src="review-fit.js?v=20261130-fit-1" defer></script>
 </body>

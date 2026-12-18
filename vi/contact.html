@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="fr" href="https://toucanlearn.co.uk/fr/contact" />
   <link rel="alternate" hreflang="it" href="https://toucanlearn.co.uk/it/contact" />
   <link rel="alternate" hreflang="x-default" href="https://toucanlearn.co.uk/contact" />
-  <script src="/language-text-vi.js?v=20261219-example-1"></script>
+  <script src="/language-text-vi.js?v=20261219-code-1"></script>
   <meta property="og:title" content="Liên hệ: Bristol, London, Oxfordshire &amp; trực tuyến | Toucan Learn" />
   <meta property="og:description" content="Hỏi về buổi học đầu tiên miễn phí, trực tuyến trên toàn Vương quốc Anh hoặc tại Bristol, London và Oxfordshire, tùy theo lịch của giáo viên." />
   <meta property="og:type" content="website" />
@@ -35,12 +35,12 @@
   <noscript><link rel="stylesheet" href="/style.css?v=20261031-skip-1" /></noscript>
   <link rel="stylesheet" data-deferred-style media="print" href="/campaigns.css?v=20261030-trust-footer-1" />
   <noscript><link rel="stylesheet" href="/campaigns.css?v=20261030-trust-footer-1" /></noscript>
-  <link rel="stylesheet" href="/contact.css?v=20261030-subject-dropdown-3" />
+  <link rel="stylesheet" href="/contact.css?v=20261219-code-1" />
   <script src="/menu.js?v=20261122-debug-1" defer></script>
   <link rel="stylesheet" data-deferred-style media="print" href="/framework.css?v=20261104-team-1" />
   <noscript><link rel="stylesheet" href="/framework.css?v=20261104-team-1" /></noscript>
   <link rel="stylesheet" href="/consent.css?v=20261031-clarity-1" />
-  <link rel="stylesheet" href="/opening-offer.css?v=20261219-tap-1" />
+  <link rel="stylesheet" href="/opening-offer.css?v=20261219-code-1" />
   <link rel="stylesheet" href="/language-switch.css?v=20261101-flags-4" />
   <script src="/language-switch.js?v=20261101-flags-4" defer></script>
   <link rel="stylesheet" href="/measurement.css?v=20261121-1" />
@@ -179,8 +179,11 @@
                 <span class="field-error" id="contact-email-error"></span>
               </div>
               <div class="field">
-                <label for="contact-phone">Số điện thoại, kèm mã quốc gia (không bắt buộc)</label>
-                <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                <label for="contact-phone">Số điện thoại</label>
+                <div class="phone-row">
+                <span class="phone-code"><span class="phone-code-text" aria-hidden="true">+44</span><select id="contact-phone-code" aria-label="Mã quốc gia"><option value="GB">+44</option></select></span>
+                <input id="contact-phone" name="phone" type="text" maxlength="30" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                </div>
                 <span class="field-error" id="contact-phone-error"></span>
               </div>
             </div>
@@ -252,6 +255,6 @@
   <script src="/site.js"></script>
   <script src="/consent.js?v=20261031-clones-1"></script>
   <script src="/launch-offer.js?v=20261031-clones-1"></script>
-  <script src="/contact.js?v=20261219-example-1"></script>
+  <script src="/contact.js?v=20261219-code-1"></script>
 </body>
 </html>

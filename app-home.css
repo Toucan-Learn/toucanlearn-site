@@ -290,6 +290,17 @@ html body.homepage #main .app-home :is(p, li) { font-size: var(--ah-fs, inherit)
 }
 .ah-field input:focus { border-color: var(--ah-teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ah-teal) 18%, transparent); }
 .ah-field input[aria-invalid="true"] { border-color: #c0392b; }
+/* Owner, 19 Dec: the country code is picked from a list on the left of the phone box. */
+.ah-field .phone-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; min-width: 0; }
+.ah-field .phone-code {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box;
+  border-radius: 14px; border: 2px solid var(--ah-line); background: var(--ah-card);
+  font: 400 18px/1.3 var(--ah-sans); color: var(--ah-ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ah-field .phone-code::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .6; }
+.ah-field .phone-code select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.ah-field .phone-code:focus-within { border-color: var(--ah-teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ah-teal) 18%, transparent); }
 .ah-field .field-error { font-size: 15px; font-weight: 600; color: #c0392b; }
 .ah-field .field-error:empty { display: none; }
 .ah-form-message { --ah-fs: 15px; line-height: 1.45 !important; }

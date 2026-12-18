@@ -26,7 +26,7 @@
   <noscript><link rel="stylesheet" href="style.css?v=20261031-skip-1" /></noscript>
   <link rel="stylesheet" data-deferred-style media="print" href="campaigns.css?v=20261030-trust-footer-1" />
   <noscript><link rel="stylesheet" href="campaigns.css?v=20261030-trust-footer-1" /></noscript>
-  <link rel="stylesheet" href="contact.css?v=20261030-subject-dropdown-3" />
+  <link rel="stylesheet" href="contact.css?v=20261219-code-1" />
   <script src="menu.js?v=20261122-debug-1" defer></script>
   <link rel="stylesheet" data-deferred-style media="print" href="framework.css?v=20261104-team-1" />
   <noscript><link rel="stylesheet" href="framework.css?v=20261104-team-1" /></noscript>
@@ -254,8 +254,11 @@
                 <span class="field-error" id="contact-email-error"></span>
               </div>
               <div class="field">
-                <label for="contact-phone">Phone, with country code (optional)</label>
-                <input id="contact-phone" name="phone" type="text" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                <label for="contact-phone">Phone</label>
+                <div class="phone-row">
+                <span class="phone-code"><span class="phone-code-text" aria-hidden="true">+44</span><select id="contact-phone-code" aria-label="Country code"><option value="GB">+44</option></select></span>
+                <input id="contact-phone" name="phone" type="text" maxlength="30" autocomplete="tel" inputmode="tel" aria-describedby="contact-phone-error" />
+                </div>
                 <span class="field-error" id="contact-phone-error"></span>
               </div>
             </div>
@@ -302,7 +305,7 @@
   <script src="site.js"></script>
   <script src="consent.js?v=20261031-clones-1"></script>
   <script src="launch-offer.js?v=20261031-clones-1"></script>
-  <script src="contact.js?v=20261219-example-1"></script>
+  <script src="contact.js?v=20261219-code-1"></script>
   <script src="sen-bands.js?v=20261127-1"></script>
   <script src="review-fit.js?v=20261130-fit-1" defer></script>
   <!-- Owner, 30 Nov: one tap to call or WhatsApp on phones (the first ad family phoned). -->

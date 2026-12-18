@@ -150,7 +150,8 @@ body[data-page-frame] .framework-intro .opening-offer .offer-line { display: blo
   html body:has(> main.contact-main:not(.vietnam-main)) #main .contact-hero :is(.lead, .contact-offer) { margin: 0 0 8px; }
   html body:has(> main.contact-main:not(.vietnam-main)) #main .contact-hero .opening-proof { margin: 0; }
   html body:has(> main.contact-main:not(.vietnam-main)) #main #email-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html body:has(> main.contact-main:not(.vietnam-main)) #main .enquiry-form .fields-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* Owner, 19 Dec: Email and Phone each get a full row on phones, so the phone box has room for its country code. */
+  html body:has(> main.contact-main:not(.vietnam-main)) #main .enquiry-form .fields-two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   html body:has(> main.contact-main:not(.vietnam-main)) #main .enquiry-fields { gap: 12px; }
   /* Owner, 19 Dec: this hint used to show only while its box was focused. Tapping Send took the focus away, the hint
      vanished, the button jumped up and the tap missed it. Phones never show it now; screen readers still read it. */

@@ -110,6 +110,71 @@ var EnquiryRules = (function () {
     "Subject": "subject", "Support requested": "support-needed", "Desired lesson rate": "desired-lesson-rate", "Preferred format": "format-online",
     "Town or postcode area": "location", "Reply method": "reply-email", "email": "email", "phone": "phone"
   };
+  // Owner, 19 Dec: the country code is picked from a list beside the phone box, never typed.
+  // The list is built here so the country names read in the page's language.
+  const phoneCode = shortForm ? document.getElementById("contact-phone-code") : null;
+  const dialCodes = {};
+  ("AF93 AL355 DZ213 AS1 AD376 AO244 AI1 AG1 AR54 AM374 AW297 AU61 AT43 AZ994 BS1 BH973 BD880 BB1 BY375 BE32 BZ501 BJ229 BM1 " +
+    "BT975 BO591 BA387 BW267 BR55 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 KY1 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 " +
+    "CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 DM1 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FO298 FJ679 FI358 " +
+    "FR33 GF594 PF689 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1 GP590 GU1 GT502 GG44 GN224 GW245 GY592 HT509 HN504 HK852 " +
+    "HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IM44 IL972 IT39 JM1 JP81 JE44 JO962 KZ7 KE254 KI686 XK383 KW965 KG996 LA856 LV371 LB961 " +
+    "LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 YT262 MX52 FM691 MD373 " +
+    "MC377 MN976 ME382 MS1 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 KP850 MK389 NO47 OM968 PK92 PW680 " +
+    "PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 QA974 RE262 RO40 RU7 RW250 KN1 LC1 VC1 WS685 SM378 ST239 SA966 SN221 RS381 " +
+    "SC248 SL232 SG65 SX1 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 " +
+    "TL670 TG228 TO676 TT1 TN216 TR90 TM993 TC1 TV688 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VA39 VE58 VN84 VG1 VI1 YE967 " +
+    "ZM260 ZW263").replace(/([A-Z]{2})(\d+)/g, (_, country, code) => { dialCodes[country] = code; });
+  // In these countries a number keeps its leading 0 after the country code.
+  const keepsZero = ["IT", "SM", "VA", "CI", "CG"];
+  function likelyCountry() {
+    const ofLanguage = { en: "GB", es: "ES", ca: "ES", fr: "FR", it: "IT", vi: "VN" };
+    const page = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const locale = String((navigator.languages && navigator.languages[0]) || navigator.language || "");
+    const browser = locale.toLowerCase().split(/[-_]/)[0];
+    const region = ((locale.match(/[-_]([A-Za-z]{2})$/) || [])[1] || "").toUpperCase();
+    // en-US is the setting browsers ship with, so it says nothing about where someone lives.
+    const known = dialCodes[region] && locale.toLowerCase() !== "en-us" ? region : "";
+    if (page !== "en") return (browser === page && known) || ofLanguage[page] || "GB";
+    return known || ofLanguage[browser] || "GB";
+  }
+  function showPhoneCode() {
+    form.querySelector(".phone-code-text").textContent = "+" + (dialCodes[phoneCode.value] || "44");
+  }
+  function buildPhoneCodes() {
+    const language = document.documentElement.lang || "en";
+    let names = null;
+    try { names = new Intl.DisplayNames([language], { type: "region" }); } catch (_) {}
+    const nameOf = country => { try { return (names && names.of(country)) || country; } catch (_) { return country; } };
+    const option = country => {
+      const item = document.createElement("option");
+      item.value = country;
+      item.textContent = nameOf(country) + " (+" + dialCodes[country] + ")";
+      return item;
+    };
+    const all = Object.keys(dialCodes).map(country => [nameOf(country), country]);
+    try { all.sort((a, b) => a[0].localeCompare(b[0], language)); } catch (_) { all.sort(); }
+    const rule = document.createElement("option");
+    rule.disabled = true;
+    rule.textContent = "──────────";
+    phoneCode.replaceChildren(...["GB", "ES", "FR", "IT", "VN"].map(option), rule, ...all.map(entry => option(entry[1])));
+    phoneCode.value = likelyCountry();
+    showPhoneCode();
+    phoneCode.addEventListener("change", showPhoneCode);
+    window.addEventListener("pageshow", showPhoneCode);
+  }
+  if (phoneCode) buildPhoneCodes();
+  // The number as we will dial it: the picked code, then what was typed without its leading 0.
+  function fullPhone(typed) {
+    const number = EnquiryRules.clean(typed).replace(/[.\/]/g, " ").trim();
+    if (!number) return "";
+    if (/^(?:\+|00)/.test(number)) return number.replace(/^00/, "+");
+    const country = phoneCode.value;
+    const code = dialCodes[country] || "44";
+    let rest = keepsZero.indexOf(country) === -1 ? number.replace(/^0/, "") : number;
+    if (code === "1" && rest.replace(/\D/g, "").length === 11) rest = rest.replace(/^1[ -]*/, "");
+    return "+" + code + " " + rest.trim();
+  }
   function selected(name) {
     const checked = form.querySelector('input[name="' + name + '"]:checked');
     return checked ? checked.value : "";
@@ -163,6 +228,9 @@ var EnquiryRules = (function () {
     });
   }
   form.addEventListener("change", () => { syncConditional(); clearErrors(); });
+  // Owner, 19 Dec: clear the error messages as soon as someone types. They used to clear only when the corrected box
+  // lost focus, which is the moment of the tap on Send: the button jumped up and that tap missed it.
+  form.addEventListener("input", clearErrors);
   syncConditional();
 
   function showMessage(message) {
@@ -193,9 +261,13 @@ var EnquiryRules = (function () {
     clearErrors();
     syncConditional();
     const body = new URLSearchParams(new FormData(form));
+    const entries = Object.fromEntries(body);
+    if (phoneCode && typeof entries.phone === "string") entries.phone = fullPhone(entries.phone);
     const result = shortForm
-      ? EnquiryRules.validateShort(Object.fromEntries(body), Date.now())
-      : EnquiryRules.validate(Object.fromEntries(body), Date.now());
+      ? EnquiryRules.validateShort(entries, Date.now())
+      : EnquiryRules.validate(entries, Date.now());
+    // With the code picked, a refused phone is a number of the wrong length, not a missing code.
+    if (phoneCode && result.errors.phone === "Add your country code, e.g. +34 600 000 000.") result.errors.phone = "Check your phone number.";
     const sent = withSubjectInMessage(shortForm ? new URLSearchParams(result.data) : body);
     const supportLimit = EnquiryRules.limits["Support requested"];
     if ((sent.get("Support requested") || "").length > supportLimit) {

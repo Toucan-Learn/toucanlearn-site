@@ -147,7 +147,6 @@
     { name: 'Joan Miquel Serra', short: 'Joan', role: 'Spanish & SEN tutor · Psychology graduate and SEN specialist', img: 'assets/team/chemi-suit-600.webp', pos: '52% 35%', zoom: 2.2, line: 'I love helping my students discover their potential!' },
     { name: 'Hồ Thị Yến Như (Sam)', short: 'Sam', role: 'Maths, English & Vietnamese tutor · Finance student', img: 'assets/team/nhu-portrait.jpg', pos: '52% 32%', zoom: 1.6, line: 'I love breaking big problems into small steps until everything clicks.' },
     { name: 'Owen Young', short: 'Owen', role: 'French tutor · Sports Science at Uni of Loughborough', img: 'assets/team/owen-goalkeeper.jpg', pos: '47% 15%', zoom: 2.6, line: 'Si tu veux apprendre l’anglais, je peux t’aider.' },
-    { name: 'Amin Gharbi', short: 'Amin', role: 'Arabic & English tutor · Entrepreneur', img: 'assets/team/amin-portrait.jpg', pos: '60% 42%', zoom: 1.6, line: 'We set clear goals together in a supportive, engaging space.' },
   ];
   const list = $('[data-team]');
   list.innerHTML = team.map((t, i) => `

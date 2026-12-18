@@ -127,16 +127,32 @@ var EnquiryRules = (function () {
     "ZM260 ZW263").replace(/([A-Z]{2})(\d+)/g, (_, country, code) => { dialCodes[country] = code; });
   // In these countries a number keeps its leading 0 after the country code.
   const keepsZero = ["IT", "SM", "VA", "CI", "CG"];
+  // Owner, 19 Dec: the ads run in 31 countries, so someone in Athens reads the English page. The code starts on where
+  // the visitor is (the device's time zone), then the browser's country, then the page's language.
+  const zoneCountries = {};
+  ("Europe/London:GB Europe/Belfast:GB Europe/Jersey:JE Europe/Guernsey:GG Europe/Isle_of_Man:IM Europe/Gibraltar:GI " +
+    "Europe/Dublin:IE Europe/Madrid:ES Africa/Ceuta:ES Atlantic/Canary:ES Europe/Andorra:AD Europe/Paris:FR Europe/Monaco:MC " +
+    "Europe/Rome:IT Europe/San_Marino:SM Europe/Vatican:VA Europe/Berlin:DE Europe/Busingen:DE Europe/Lisbon:PT " +
+    "Atlantic/Madeira:PT Atlantic/Azores:PT Europe/Amsterdam:NL Europe/Brussels:BE Europe/Luxembourg:LU Europe/Vienna:AT " +
+    "Europe/Zurich:CH Europe/Vaduz:LI Europe/Copenhagen:DK Europe/Stockholm:SE Europe/Oslo:NO Europe/Helsinki:FI " +
+    "Europe/Mariehamn:FI Atlantic/Reykjavik:IS Europe/Athens:GR Europe/Prague:CZ,SK Europe/Bratislava:SK Europe/Warsaw:PL " +
+    "Europe/Budapest:HU Europe/Bucharest:RO Europe/Sofia:BG Europe/Belgrade:HR,SI,RS,BA,MK,ME Europe/Zagreb:HR " +
+    "Europe/Ljubljana:SI Europe/Tallinn:EE Europe/Riga:LV Europe/Vilnius:LT Europe/Malta:MT Asia/Nicosia:CY Europe/Nicosia:CY " +
+    "Asia/Famagusta:CY Asia/Ho_Chi_Minh:VN Asia/Saigon:VN").split(" ").forEach(pair => { zoneCountries[pair.split(":")[0]] = pair.split(":")[1].split(","); });
   function likelyCountry() {
-    const ofLanguage = { en: "GB", es: "ES", ca: "ES", fr: "FR", it: "IT", vi: "VN" };
+    const ofLanguage = { en: "GB", es: "ES", ca: "ES", fr: "FR", it: "IT", vi: "VN", cs: "CZ", sk: "SK", hr: "HR", sl: "SI", sr: "RS", bs: "BA", mk: "MK" };
     const page = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
     const locale = String((navigator.languages && navigator.languages[0]) || navigator.language || "");
     const browser = locale.toLowerCase().split(/[-_]/)[0];
     const region = ((locale.match(/[-_]([A-Za-z]{2})$/) || [])[1] || "").toUpperCase();
+    let zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
+    // Some time zones cover several countries (browsers report Prague for Slovakia too): the browser's language settles it.
+    const here = zoneCountries[zone];
+    if (here) return here.indexOf(region) !== -1 ? region : here.indexOf(ofLanguage[browser]) !== -1 ? ofLanguage[browser] : here[0];
     // en-US is the setting browsers ship with, so it says nothing about where someone lives.
     const known = dialCodes[region] && locale.toLowerCase() !== "en-us" ? region : "";
-    if (page !== "en") return (browser === page && known) || ofLanguage[page] || "GB";
-    return known || ofLanguage[browser] || "GB";
+    return known || (browser !== "en" && ofLanguage[browser]) || ofLanguage[page] || "GB";
   }
   function showPhoneCode() {
     form.querySelector(".phone-code-text").textContent = "+" + (dialCodes[phoneCode.value] || "44");
@@ -165,15 +181,16 @@ var EnquiryRules = (function () {
   }
   if (phoneCode) buildPhoneCodes();
   // The number as we will dial it: the picked code, then what was typed without its leading 0.
+  // A number typed with + or 00 already has its code, so the picker is ignored.
   function fullPhone(typed) {
     const number = EnquiryRules.clean(typed).replace(/[.\/]/g, " ").trim();
-    if (!number) return "";
-    if (/^(?:\+|00)/.test(number)) return number.replace(/^00/, "+");
+    if (!number) return { phone: "", picked: "" };
+    if (/^(?:\+|00)/.test(number)) return { phone: number.replace(/^00/, "+"), picked: "" };
     const country = phoneCode.value;
     const code = dialCodes[country] || "44";
     let rest = keepsZero.indexOf(country) === -1 ? number.replace(/^0/, "") : number;
     if (code === "1" && rest.replace(/\D/g, "").length === 11) rest = rest.replace(/^1[ -]*/, "");
-    return "+" + code + " " + rest.trim();
+    return { phone: "+" + code + " " + rest.trim(), picked: "+" + code };
   }
   function selected(name) {
     const checked = form.querySelector('input[name="' + name + '"]:checked');
@@ -262,7 +279,13 @@ var EnquiryRules = (function () {
     syncConditional();
     const body = new URLSearchParams(new FormData(form));
     const entries = Object.fromEntries(body);
-    if (phoneCode && typeof entries.phone === "string") entries.phone = fullPhone(entries.phone);
+    let phoneTyped = "", codePicked = "";
+    if (phoneCode && typeof entries.phone === "string") {
+      const joined = fullPhone(entries.phone);
+      phoneTyped = EnquiryRules.clean(entries.phone);
+      codePicked = joined.picked;
+      entries.phone = joined.phone;
+    }
     const result = shortForm
       ? EnquiryRules.validateShort(entries, Date.now())
       : EnquiryRules.validate(entries, Date.now());
@@ -274,6 +297,12 @@ var EnquiryRules = (function () {
       const prefixLength = (sent.get("Support requested") || "").length - (body.get("Support requested") || "").length;
       result.ok = false;
       result.errors["Support requested"] = "Please keep your message within " + (supportLimit - prefixLength) + " characters (1000 including the selected subject).";
+    }
+    // Keep the number exactly as it was typed, and the code picked, where we will read it. The backend takes no new
+    // fields, so it rides in the message, and only when the message stays inside the short form's 200 characters.
+    if (result.ok && codePicked) {
+      const noted = (sent.get("Support requested") || "") + " | Phone as typed: " + phoneTyped + ", code picked: " + codePicked;
+      if (noted.length <= 200) sent.set("Support requested", noted);
     }
     if (!result.ok) {
       showMessage(translate("Please check your enquiry.") + " " + Object.values(result.errors).map(translate).join(" "));

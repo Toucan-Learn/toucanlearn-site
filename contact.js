@@ -40,7 +40,7 @@ var EnquiryRules = (function () {
       var phone = data.phone.replace(/[ ()-]/g, "");
       // Owner, 12 Dec: a bare local number can't be reached. A phone needs + and its country code,
       // or to be a UK number written 0 + 10 digits (07…).
-      if (!/^(?:\+[1-9]\d{6,14}|0\d{10})$/.test(phone)) errors.phone = "Add your country code, e.g. +34 642 687 907.";
+      if (!/^(?:\+[1-9]\d{6,14}|0\d{10})$/.test(phone)) errors.phone = "Add your country code, e.g. +34 600 000 000.";
     }
     if (!/^\d{13}$/.test(data.loaded_at || "") || Number(data.loaded_at) > now || now - Number(data.loaded_at) < 3000) {
       errors.loaded_at = "Please wait a few seconds, then send your enquiry.";

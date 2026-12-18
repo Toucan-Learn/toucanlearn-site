@@ -416,7 +416,7 @@ for (const Subject of ['', ...subjects]) {
   }
 }
 // Owner, 12 Dec: a phone needs + and its country code, or to be a UK number written 0 + 10 digits.
-for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (202) 555-0123', '+84 901 234 567', '+33 6 12 34 56 78', '+34 642 687 907', '+123456789012345']) {
+for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (202) 555-0123', '+84 901 234 567', '+33 6 12 34 56 78', '+34 600 000 000', '+123456789012345']) {
   for (const reply of ['call', 'text', 'whatsapp']) {
     const data = { ...valid, 'Reply method': reply, phone };
     assert.equal(rules.validate(data, now).ok, true, `Accept ${phone} for ${reply}`);
@@ -424,7 +424,7 @@ for (const phone of ['07309 639095', '+44 (7309) 639095', '020 7946 0958', '+1 (
     assert.equal(page.requests.length, 1); assert.equal(page.requests[0].body.get('phone'), phone);
   }
 }
-for (const phone of ['', '123456', '1234567', '642687907', '0034642687907', '+0642687907', '+1234567890123456', '++447309639095', '44+7309639095', 'call-me', '+44.7309639095']) {
+for (const phone of ['', '123456', '1234567', '600000000', '0034600000000', '+0600000000', '+1234567890123456', '++447309639095', '44+7309639095', 'call-me', '+44.7309639095']) {
   const data = { ...valid, 'Reply method': 'call', phone };
   assert.equal(rules.validate(data, now).ok, false, `Reject ${phone}`);
   const page = enquiry(data); await page.submit(); assert.equal(page.requests.length, 0);
@@ -472,7 +472,7 @@ for (const phone of ['', '+84 901 234 567', '07309 639095']) {
     assert.deepEqual(page.redirects, ['thank-you']);
   }
 }
-for (const [field, value, focus] of [['Contact name', '', 'contact-name'], ['email', '', 'contact-email'], ['email', 'invalid', 'contact-email'], ['email', 'a@b', 'contact-email'], ['phone', '+1234567890123456', 'contact-phone'], ['phone', '642687907', 'contact-phone'], ['Support requested', 'x'.repeat(201), 'support-needed'], ['Support requested', '', 'support-needed']]) {
+for (const [field, value, focus] of [['Contact name', '', 'contact-name'], ['email', '', 'contact-email'], ['email', 'invalid', 'contact-email'], ['email', 'a@b', 'contact-email'], ['phone', '+1234567890123456', 'contact-phone'], ['phone', '600000000', 'contact-phone'], ['Support requested', 'x'.repeat(201), 'support-needed'], ['Support requested', '', 'support-needed']]) {
   const page = enquiry({ 'Contact name': 'Synthetic Test', email: 'test@example.invalid', phone: '', 'Support requested': 'Help with English.', loaded_at: String(now - 5000), [field]: value }, 'ok', { markup: currentHtml });
   await page.submit(); assert.equal(page.requests.length, 0); assert.equal(page.focused, focus);
 }
